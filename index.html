@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gap:12px;--bg:#f7f5ff;--card:#fff;--tx:#17172e;--mu:#58587a;--bd:#e4e0f5;--ln:#c4c0de;--ok:#55d9a6;--no:#ff7c9c;--pt:#ffc84a;--ac:#6a5de6;--h1:#d4c8ff;--h2:#b5e1ff;--h3:#bff5de;--htx:#2b2b45;--g1:#ece6ff;--g2:#dcf7ec}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16152a;--card:#1f1e3a;--tx:#f6f5ff;--mu:#bcbbdc;--bd:#33325a;--ln:#4a4975;--ok:#58e0ae;--no:#ff7d9a;--pt:#ffc955;--ac:#b3a9ff;--h1:#4a3f9a;--h2:#2f5f9a;--h3:#2f7f69;--htx:#fff;--g1:#241f4a;--g2:#17314a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1100px 480px at 8% -8%,var(--g1),transparent 60%),radial-gradient(900px 480px at 100% 0,var(--g2),transparent 55%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:'Sarabun',system-ui,sans-serif;font-size:14px;display:flex;flex-direction:column;overflow:hidden}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(120deg,var(--h1),var(--h2),var(--h3),var(--h1));background-size:300% 300%;animation:gm 16s ease infinite;color:var(--htx);padding:10px 16px}
+header h1{margin:0;font-size:21px;font-weight:800}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=search],.btn{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--tx)}
+.btn{cursor:pointer;background:rgba(255,255,255,.35);color:var(--htx);border-color:rgba(255,255,255,.7)}.btn:hover{background:rgba(255,255,255,.55)}
+.sr{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--ac);border-radius:999px;padding:0 14px;box-shadow:0 2px 10px rgba(122,111,240,.25)}
+.sr:focus-within{box-shadow:0 0 0 4px rgba(122,111,240,.25)}
+.sr input[type=search]{border:0;background:transparent;outline:none;width:240px;padding:7px 0;border-radius:0}
+main[hidden],#src:empty{display:none}
+main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;box-shadow:0 6px 24px rgba(106,93,230,.12);display:flex;flex-direction:column;min-height:0;min-width:0}
+h2{margin:0 0 8px;font-size:17.5px;font-weight:700;color:var(--tx);flex:none}h2 small{color:var(--mu);font-weight:500;font-size:13px}
+.kpis{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.k{display:block;padding:14px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--card)),var(--card) 70%);border-left:5px solid var(--c);transition:transform .25s,box-shadow .25s}
+.k:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(122,111,240,.18)}
+.k .l{color:var(--tx);font-size:14.5px;font-weight:600}.k .n{font-size:36px;font-weight:800;line-height:1.1;letter-spacing:-.5px;color:color-mix(in srgb,var(--c) 40%,var(--tx))}.k .s{color:var(--mu);font-size:13px}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,33fr) minmax(0,67fr);gap:var(--gap)}
+.right{min-height:0;min-width:0;display:grid;grid-template-rows:minmax(0,55fr) minmax(0,45fr);gap:var(--gap)}
+/* โดนัท 6 ประเภท (5 ประเภทป่า + กรมอุทยานฯ) */
+#ty{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--gap)}
+#ty .dc:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:50%}
+.dc{container-type:size;border:1px solid transparent;border-radius:12px;min-height:0;min-width:0;transition:transform .25s}
+.dc:hover{transform:translateY(-3px)}.dc.sel{border-color:var(--ac);background:rgba(127,127,127,.08)}
+.dc .in{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+.dc svg{width:max(54px,min(100cqw,calc(100cqh - 88px)));aspect-ratio:1;height:auto;flex:none;color:var(--tx)}
+.dc svg circle[data-s]{cursor:pointer;transition:stroke-width .2s}.dc svg circle[data-s]:hover{stroke-width:19}
+.dc .lb{cursor:pointer;font-weight:700;font-size:15px;line-height:1.2;color:var(--tx)}.dc .lb small{display:block;color:var(--mu);font-size:12.5px;font-weight:500}
+.dc .ds{font-size:12.5px;color:var(--mu)}
+.lb:hover{color:var(--ac)}
+/* แท่งแนวตั้งรายสทล. (คลิก = เลือก สทล. เท่านั้น) */
+.vp{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden}
+.vi{display:grid;gap:5px;height:100%}
+.vc{display:flex;flex-direction:column;min-height:0;cursor:pointer;border:2px solid transparent;border-radius:10px;padding:2px 1px}
+.vc:hover{background:rgba(127,127,127,.08)}.vc.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.vn{flex:none;text-align:center;font-size:13.5px;font-weight:700;color:var(--tx);height:19px}
+.vz{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.vb{width:70%;max-width:52px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden;background:var(--bd);min-height:4px}
+.vb i{display:block;width:100%}
+.vl{flex:none;text-align:center;font-size:13.5px;font-weight:700;padding-top:3px;white-space:nowrap;color:var(--tx)}.vc.sel .vl{color:var(--ac)}
+.a{background:var(--ok)}.b{background:var(--no)}.p{background:var(--pt)}
+.tb{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex:none;flex-wrap:wrap}.tb h2{margin:0}
+.chip{background:color-mix(in srgb,var(--ac) 16%,var(--card));color:var(--ac);border-radius:8px;padding:3px 12px;font-weight:700;font-size:14.5px}
+.tb select{margin-left:auto;padding:4px 8px;font-size:13.5px}
+.dl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.dr{flex:1 0 34px;max-height:64px;display:grid;grid-template-columns:minmax(130px,230px) 1fr 44px 50px;gap:10px;align-items:center;padding:3px 4px;border-bottom:1px dashed var(--ln)}
+.dr .lb{font-size:15px;font-weight:600;line-height:1.2}.dr .lb small{display:block;color:var(--mu);font-size:12.5px;font-weight:500}
+.hb{min-width:0;align-self:stretch;display:flex;align-items:center}.hb>div{flex:none;height:100%;display:flex;align-items:center}.sb{display:flex;flex:1;height:64%;min-height:16px;max-height:30px;border-radius:8px;overflow:hidden;background:var(--bd)}.sb i{display:block;height:100%}
+.sb i[data-s]{cursor:pointer}.sb i[data-s]:hover{filter:brightness(1.15);outline:2px solid var(--tx);outline-offset:-2px}
+.tn{text-align:right;font-weight:800;font-size:16px}.pc{font-size:13.5px;font-weight:600;text-align:right;color:var(--mu)}
+.lk{color:var(--ac);cursor:pointer;text-decoration:underline dotted}.em{color:var(--mu);text-align:center;margin:20px}
+.z{color:var(--mu);opacity:.5}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.md.on{display:flex}
+.mb{background:var(--card);border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:18px 20px;border:1px solid var(--bd)}
+.mb h3{margin:0 0 2px;font-size:17px}.mb .sub{color:var(--mu);font-size:13px;margin-bottom:10px}.mb .x{float:right;cursor:pointer;font-size:26px;line-height:1;color:var(--mu);border:0;background:none;padding:0 4px}
+.mb table{width:100%;border-collapse:collapse}.mb th{padding:8px;border-bottom:2px solid var(--ln);text-align:right;white-space:nowrap;font-weight:600}.mb td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:right}
+.mb th:first-child,.mb td:first-child{text-align:left}.mb .h{background:rgba(127,127,127,.14);font-weight:700}.mb tfoot td{font-weight:700;border-top:2px solid var(--ln)}
+.mb.form{max-width:1500px;width:96vw}
+.tabs{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap;align-items:center}.tabs button{font:inherit;padding:6px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tabs .xb{margin-left:auto;background:#1f9d6b;color:#fff;border-color:#1f9d6b;font-weight:600}.tabs .xb:disabled{opacity:.6;cursor:wait}
+.tb2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+/* ตารางสรุปตามแบบฟอร์ม: เส้นหนาตามไฟล์ Excel ต้นแบบ (กรอบนอก/หน่วยงาน 3px > ประเภทป่า 2px > ช่องย่อย 1px) */
+.ft{border-collapse:collapse;font-size:12px;table-layout:fixed;width:1340px;border:3px solid var(--tx)}
+.ft th,.ft td{border:1px solid color-mix(in srgb,var(--tx) 50%,var(--card));padding:4px 6px;text-align:center!important;white-space:normal;position:static;width:auto}
+.ft th{background:color-mix(in srgb,var(--ac) 14%,var(--card));font-weight:600}.ft th small{font-weight:400;color:var(--mu)}
+.ft td.pv{text-align:left!important;white-space:nowrap}
+.exe{margin-top:12px;padding:10px 16px;border-left:5px solid var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card));border-radius:10px;font-size:13px;line-height:1.7}
+.hero{border:2px solid color-mix(in srgb,var(--ac) 55%,var(--bd));box-shadow:0 12px 34px rgba(106,93,230,.26);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 7%,var(--card)),var(--card) 45%)}
+.hl{font-size:22px!important;font-weight:800!important;letter-spacing:.2px}.hl small{font-size:13.5px!important}
+.hero .vn{font-size:17px;font-weight:800;height:22px}
+.hero .vl{display:flex;flex-direction:column;align-items:center;line-height:1.05;margin-top:5px;padding:4px 2px;border-radius:12px;background:color-mix(in srgb,var(--ac) 13%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.hero .vc.sel .vl{background:var(--ac);color:#fff}.hero .vl .pf{font-size:11px;font-weight:600;opacity:.85}.hero .vl b{font-size:19px;font-weight:800}
+.hero .vw{width:80%;max-width:62px}.hero .vz{padding-top:8px}
+.exe ul{list-style-type:"-  "}.exe li{margin:3px 0}.exe .summary-agencies{margin-top:12px}
+.exe h4{margin:0 0 4px;font-size:14px}.exe h4.s2{margin-top:10px}.exe p{margin:2px 0 4px;font-size:14.5px}.exe ul{margin:2px 0 0 18px;padding:0}
+.ft .ga{border-left:3px solid var(--tx)}
+.ft .g{border-left:2px solid var(--tx)}
+.ft tr.rs td{border-top:2px solid var(--tx)}
+.ft thead th[rowspan],.ft thead tr:last-child th{border-bottom:3px solid var(--tx)}
+.ft .gp{background:var(--bd);width:10px;padding:0;border-left:3px solid var(--tx);border-right:3px solid var(--tx)}
+.ft .fa{background:color-mix(in srgb,var(--ok) 45%,var(--card))}.ft .fb{background:color-mix(in srgb,var(--no) 40%,var(--card))}.ft .fp{background:color-mix(in srgb,var(--pt) 55%,var(--card))}
+.ft .fz{background:color-mix(in srgb,var(--mu) 14%,var(--card));color:var(--mu)}.ft .fn{background:color-mix(in srgb,var(--ac) 14%,var(--card))}
+.ft tr.tt td{font-weight:700;border-top:3px solid var(--tx)}
+.note{font-size:10px;color:var(--mu);opacity:.65;margin:8px 0 0;line-height:1.45}
+.mb h4{margin:16px 0 6px;font-size:14px}.mb h4 small{color:var(--mu);font-weight:400}
+.dt{font-size:12.5px;table-layout:fixed;width:100%;min-width:1000px;border:2.5px solid var(--tx)!important}
+.dt th{border-bottom:2.5px solid var(--tx)!important;background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.dt td,.dt th{text-align:left!important;white-space:normal;overflow-wrap:anywhere;border-left:1px solid var(--bd)}
+.dt td{border-bottom:1px solid var(--ln)}.dt tr.pn td{border-top:2px solid var(--mu)}
+.dt td small{color:var(--mu)}
+.dt th:nth-child(1){width:9%}.dt th:nth-child(2){width:19%}.dt th:nth-child(3),.dt th:nth-child(4){width:7%}.dt th:nth-child(5),.dt th:nth-child(6){width:13%}.dt th:nth-child(7){width:15%}.dt th:nth-child(8){width:6%}.dt th:nth-child(9){width:11%}
+.bd{padding:2px 9px;border-radius:10px;font-size:11.5px;color:#2b2b45}.bd.a{background:var(--ok)}.bd.b{background:var(--no)}.bd.z{background:var(--bd);color:var(--mu);opacity:1}
+
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cg fill='none' stroke='%236a5de6' stroke-opacity='.09' stroke-width='1.2'%3E%3Cellipse cx='180' cy='150' rx='38.400000000000006' ry='24' transform='rotate%28-20 180 150%29'/%3E%3Cellipse cx='180' cy='150' rx='73.60000000000001' ry='46' transform='rotate%28-20 180 150%29'/%3E%3Cellipse cx='180' cy='150' rx='108.80000000000001' ry='68' transform='rotate%28-20 180 150%29'/%3E%3Cellipse cx='180' cy='150' rx='144.0' ry='90' transform='rotate%28-20 180 150%29'/%3E%3Cellipse cx='180' cy='150' rx='179.20000000000002' ry='112' transform='rotate%28-20 180 150%29'/%3E%3Cellipse cx='180' cy='150' rx='214.4' ry='134' transform='rotate%28-20 180 150%29'/%3E%3Cellipse cx='600' cy='420' rx='32.0' ry='20' transform='rotate%2815 600 420%29'/%3E%3Cellipse cx='600' cy='420' rx='70.4' ry='44' transform='rotate%2815 600 420%29'/%3E%3Cellipse cx='600' cy='420' rx='108.80000000000001' ry='68' transform='rotate%2815 600 420%29'/%3E%3Cellipse cx='600' cy='420' rx='147.20000000000002' ry='92' transform='rotate%2815 600 420%29'/%3E%3Cellipse cx='600' cy='420' rx='185.60000000000002' ry='116' transform='rotate%2815 600 420%29'/%3E%3Cellipse cx='600' cy='420' rx='224.0' ry='140' transform='rotate%2815 600 420%29'/%3E%3Cellipse cx='600' cy='420' rx='262.40000000000003' ry='164' transform='rotate%2815 600 420%29'/%3E%3Cellipse cx='420' cy='60' rx='22.400000000000002' ry='14' transform='rotate%285 420 60%29'/%3E%3Cellipse cx='420' cy='60' rx='51.2' ry='32' transform='rotate%285 420 60%29'/%3E%3Cellipse cx='420' cy='60' rx='80.0' ry='50' transform='rotate%285 420 60%29'/%3E%3Cellipse cx='420' cy='60' rx='108.80000000000001' ry='68' transform='rotate%285 420 60%29'/%3E%3C/g%3E%3C/svg%3E") center/900px auto}
+header,main{position:relative;z-index:1}
+header{overflow:hidden;padding-bottom:24px!important}header>div,header>.bar{position:relative;z-index:2}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:30px;z-index:1;pointer-events:none}
+.sky .rd{animation:rd 1.1s linear infinite}
+.truck{position:absolute;bottom:3px;left:-6%;font-size:17px;z-index:3;transform:scaleX(-1);animation:drive 22s linear infinite;pointer-events:none}
+.k{position:relative}.k .n{display:inline-block}.k .n.bn{animation:bn .5s ease}
+.ring{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:70px;height:70px;color:var(--tx);filter:drop-shadow(0 0 5px var(--ok))}
+.an .ring circle:nth-child(2){animation:dr 1.3s cubic-bezier(.2,.8,.2,1) both}
+.vz{padding-top:8px}.vw{position:relative;width:70%;max-width:52px;display:flex;transition:transform .25s,filter .25s}
+.vb{flex:1;width:auto!important;max-width:none!important}
+.vc:hover .vw{transform:translateY(-5px);filter:drop-shadow(0 8px 8px rgba(106,93,230,.28))}
+.tr{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);line-height:1;margin-bottom:-2px}
+.an .tr{animation:grow .8s cubic-bezier(.3,1.6,.5,1) .5s both}
+.an .dc svg g{transform-origin:50px 50px;animation:spin .9s cubic-bezier(.2,.8,.2,1) both}
+.sw{position:relative;display:block;width:58px;height:26px;border-radius:999px;background:linear-gradient(90deg,#8fd3ff,#ffe9a8);transition:background .4s}
+.sw b{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;transition:transform .4s cubic-bezier(.3,1.4,.5,1);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.sw b{background:#ffc83d}
+:root[data-theme=dark] .sw{background:linear-gradient(90deg,#2a2a66,#14143a)}
+:root[data-theme=dark] .sw b{transform:translateX(32px)}:root[data-theme=dark] .sw b{background:#e9e9ff;box-shadow:inset -6px -2px 0 #8c8cc8}
+#tg{padding:3px 5px}.btn:disabled{opacity:.6;cursor:wait}
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--tx);color:var(--card);padding:6px 11px;border-radius:9px;font-size:13px;line-height:1.45;white-space:pre-line;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transition:opacity .12s}#tip.on{opacity:1}
+.cf{position:fixed;top:90px;z-index:40;pointer-events:none;font-size:24px;animation:fall 1.9s ease-in forwards}
+body.pm .k .n{font-size:44px}body.pm .dc .lb,body.pm .dr .lb{font-size:17px}body.pm .vl,body.pm .vn{font-size:15px}body.pm .sr,body.pm #rs{display:none}
+@keyframes rd{to{stroke-dashoffset:-26}}@keyframes drive{0%{left:-6%}38%,100%{left:106%}}
+@keyframes bn{50%{transform:scale(1.16)}}@keyframes grow{from{opacity:0;transform:translateX(-50%) scale(.2)}}
+@keyframes spin{from{transform:rotate(-120deg);opacity:.3}}@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(55vh) rotate(400deg);opacity:0}}
+@keyframes gm{50%{background-position:100% 50%}}@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes dr{from{stroke-dasharray:0 100}}@keyframes wipe{from{clip-path:inset(0 100% 0 0 round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}@keyframes wy{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes pop{from{opacity:0;transform:scale(.95) translateY(10px)}}
+.an .card{animation:up .6s cubic-bezier(.2,.8,.2,1) both}.an .dc svg circle[data-s]{animation:dr 1.1s cubic-bezier(.2,.8,.2,1) both}.an .sb{animation:wipe 1s cubic-bezier(.2,.8,.2,1) both}.an .vb{animation:wy .9s cubic-bezier(.2,.8,.2,1) both}
+.md.on .mb{animation:pop .25s ease both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1100px),(max-height:640px){
+ body{height:auto;overflow:auto;min-height:100%}
+ main{display:block;flex:none}
+ .kpis{margin-bottom:10px}
+ .grid{display:flex;flex-direction:column}
+ .grid>.card,.right>.card{margin-bottom:0}
+ .right{display:flex;flex-direction:column}
+ #ty{grid-template-columns:repeat(3,1fr);grid-template-rows:none}
+ #ty .dc:last-child:nth-child(odd){grid-column:auto;width:auto}
+ .dc{container-type:normal;padding:8px 4px}
+ .dc svg{width:104px;height:104px}
+ .vp{height:300px;flex:none}
+ .dl{max-height:520px;flex:none}
+}
+@media(max-width:700px){
+ header{padding:10px 12px}header h1{font-size:16px}
+ .bar{width:100%}.sr{flex:1}.sr input[type=search]{width:100%;min-width:0}
+ main{padding:10px}
+ .kpis{grid-template-columns:repeat(2,1fr)}.k .n{font-size:22px}
+ #ty{grid-template-columns:repeat(2,1fr)}
+ #ty .dc:last-child:nth-child(odd){grid-column:1/-1;width:50%}
+ .dr{grid-template-columns:minmax(96px,130px) 1fr 34px 42px;gap:6px}
+ .md{padding:0}.mb,.mb.form{width:100vw;max-width:100vw;max-height:100vh;height:100vh;border-radius:0;padding:12px}
+}
+</style></head><body>
+<header><div><h1>สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้ </h1></div>
+<div class="bar">
+<label class="sr" title="ค้นหาแขวงทางหลวง"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="ค้นหาแขวงทางหลวง..."></label>
+<button class="btn" id="rs">ล้างตัวกรอง</button>
+<button class="btn" id="pm">โหมดนำเสนอ</button>
+<button class="btn" id="sn">บันทึกภาพ</button>
+<button class="btn" id="tg" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมด"><span class="sw"><b></b></span></button>
+<span id="src" role="status" style="font-size:12px;opacity:.75"></span></div>
+<svg class="sky" viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 30V17L80 5L150 15L240 2L330 16L430 6L520 18L640 3L740 16L850 7L950 18L1060 5L1200 16V30Z" fill="rgba(43,43,69,.10)"/><path d="M0 30V22L120 12L210 21L330 10L460 22L600 11L720 21L880 10L1000 22L1120 12L1200 20V30Z" fill="rgba(43,43,69,.13)"/><rect y="22" width="1200" height="8" fill="rgba(35,35,60,.55)"/><line x1="0" y1="26" x2="1200" y2="26" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="14 12" vector-effect="non-scaling-stroke" class="rd"/></svg></header>
+<main id="dashboard" hidden>
+<div class="kpis" id="kp"></div>
+<div class="grid">
+ <div class="card"><h2>แยกตามประเภทป่า <small>(คลิกชื่อ=กรอง · คลิกวง=ดูรายละเอียด)</small></h2>
+  <div id="ty"></div></div>
+ <div class="right">
+  <div class="card hero"><h2 class="hl">ภาพรวมรายสำนักทางหลวง <small>(คลิกเพื่อเลือก สทล. · แสดงรายแขวงด้านล่าง)</small></h2><div class="vp" id="rg"></div></div>
+  <div class="card"><div class="tb"><h2>รายแขวงทางหลวง</h2><span class="chip" id="rc"></span><span id="cn" style="color:var(--mu);font-size:13.5px"></span>
+   <select id="so" title="เรียงลำดับ"><option value="d">เรียงตามชื่อแขวง</option><option value="pd">% ครบ มาก → น้อย</option><option value="pa">% ครบ น้อย → มาก</option><option value="nb">ยังไม่ยื่นมากสุด</option><option value="tt">จำนวนคำขอมากสุด</option></select></div>
+   <div class="dl" id="dl"></div></div>
+ </div>
+</div>
+</main>
+<div class="md" id="md"><div class="mb" id="mb"></div></div>
+<script>
+const T=[['ป่าสงวนแห่งชาติ','ป.ส.17, ป.ส.17/1'],['ป่าชายเลนในเขตป่าสงวนแห่งชาติ','ทช.84/1'],['ป่าชายเลน','ทช.84/1'],['ป่าไม้ตามมาตรา 4(1)','ป.84-1'],['ป่าไม้ถาวร','ป.84-1'],['พื้นที่กรมอุทยานแห่งชาติ สัตว์ป่าและพันธุ์พืช','กรมอุทยานฯ']];
+let D=[],AG={},AGA={},DET={},DISTRICT_ROUTES=new Map(),X={},AN=true,FIRED=false,PM=null;const TI=['','','','','',''];
+const $=s=>document.getElementById(s),S={r:'',t:'',q:'',so:'d'};
+const sum=r=>{let a=[0,0,0];r.v.forEach((x,i)=>{if(S.t===''||+S.t===i)for(let j=0;j<3;j++)a[j]+=x[j]});return a};
+const tot=a=>a[0]+a[1]+a[2],pc=a=>tot(a)?Math.round(a[0]*100/tot(a)):0;
+const sb=(a,sc)=>{const t=tot(a)||1;return `<div class="sb" data-sc="${sc}"><i class="a" data-s="0" style="width:${a[0]*100/t}%" title="คำขอครบถ้วน ${a[0]}"></i><i class="b" data-s="1" style="width:${a[1]*100/t}%" title="ยังไม่ยื่นคำขอ ${a[1]}"></i><i class="p" data-s="2" style="width:${a[2]*100/t}%" title="แก้ไขคำขอ ${a[2]}"></i></div>`};
+const n=x=>x?x.toLocaleString('th-TH'):'<span class="z">-</span>';
+const km=v=>{if(v===''||v==null||isNaN(+v))return '';const m=Math.round(+v);return Math.floor(m/1000)+'+'+String(m%1000).padStart(3,'0')};
+const SO={d:(x,y)=>x.r.localeCompare(y.r,'th')||x.d.localeCompare(y.d,'th')};
+SO.pd=(x,y)=>y.p-x.p||SO.d(x,y);SO.pa=(x,y)=>x.p-y.p||SO.d(x,y);SO.nb=(x,y)=>y.b-x.b||SO.d(x,y);SO.tt=(x,y)=>y.t-x.t||SO.d(x,y);
+function init(){render()}
+function render(){const an=AN;AN=true;document.body.classList.toggle('an',an);
+ const rows=D.filter(r=>!S.r||r.r===S.r);
+ const A=[0,0,0];rows.forEach(r=>sum(r).forEach((x,j)=>A[j]+=x));const t=tot(A);
+ const ring=p=>`<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--bd)" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--ok)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} ${100-p}" transform="rotate(-90 32 32)"/><text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="currentColor">${p}%</text></svg>`;
+ const kp=[['คำขอทั้งหมด',t,'ทางหลวง × จังหวัด × ประเภทป่า','var(--ac)'],['คำขอครบถ้วน',A[0],pc(A)+'% ของทั้งหมด','var(--ok)'],['ยังไม่ยื่นคำขอ',A[1],(t?Math.round(A[1]*100/t):0)+'% ของทั้งหมด','var(--no)'],['แก้ไขคำขอ',A[2],(t?Math.round(A[2]*100/t):0)+'% ของทั้งหมด','var(--pt)']];
+ $('kp').innerHTML=kp.map((k,i)=>`<div class="card k" style="--c:${k[3]};animation-delay:${i*.09}s"><div class="l">${k[0]}</div><div class="n" data-v="${k[1]}">${k[1].toLocaleString('th-TH')}</div><div class="s">${k[2]}</div>${i===1?ring(pc(A)):''}</div>`).join('');cu();if(!FIRED&&t&&pc(A)>=80){FIRED=true;burst()}
+ const dn=(a,nm)=>{const T0=tot(a);if(!T0)return '<circle cx="50" cy="50" r="38" fill="none" stroke="var(--bd)" stroke-width="16"/>';let o=0;
+  return [[0,'var(--ok)'],[1,'var(--no)'],[2,'var(--pt)']].map(([j,c])=>{const l=a[j]*100/T0;if(!l)return '';
+   const s=`<circle data-s="${j}" data-tip="${nm}
+${['ครบถ้วน','ยังไม่ยื่น','แก้ไข'][j]} ${a[j]} คำขอ" cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="16" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
+ $('ty').innerHTML=T.map((x,i)=>{const a=[0,0,0];rows.forEach(r=>r.v[i].forEach((y,j)=>a[j]+=y));const q=tot(a);
+  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a,x[0])}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="800" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds">ครบถ้วน ${a[0]} · ยังไม่ยื่น ${a[1]} · แก้ไข ${a[2]}</div></div></div>`}).join('');
+ /* แท่งแนวตั้งรายสทล. : แสดงชื่อเต็ม เช่น สทล.01 ; คลิก = เลือก สทล. (ไม่เปิดรายละเอียด) */
+ const rg=[...new Set(D.map(r=>r.r))];
+ const RS=rg.map(g=>{const a=[0,0,0];D.filter(r=>r.r===g).forEach(r=>sum(r).forEach((y,j)=>a[j]+=y));return{g,a,t:tot(a)}});
+ const mx=Math.max(1,...RS.map(x=>x.t));
+ const tree=()=>'';
+ $('rg').innerHTML=`<div class="vi" style="grid-template-columns:repeat(${Math.max(1,RS.length)},minmax(46px,1fr));min-width:${RS.length*50}px">`+RS.map(x=>{const t=x.t||1;
+  return `<div class="vc ${S.r===x.g?'sel':''}" data-r="${x.g}" title="${x.g.replace(/\s+/g,'')}
+${x.t} คำขอ · ครบถ้วน ${pc(x.a)}%
+${x.a[0]}   ${x.a[1]}   ${x.a[2]}"><div class="vn">${x.t}</div><div class="vz"><div class="vw" style="height:${x.t*100/mx}%">${x.t?tree(pc(x.a)):''}<div class="vb"><i class="a" style="height:${x.a[0]*100/t}%" title="คำขอครบถ้วน ${x.a[0]}"></i><i class="b" style="height:${x.a[1]*100/t}%" title="ยังไม่ยื่นคำขอ ${x.a[1]}"></i><i class="p" style="height:${x.a[2]*100/t}%" title="แก้ไขคำขอ ${x.a[2]}"></i></div></div></div><div class="vl"><span class="pf">สทล.</span><b>${x.g.replace(/\s+/g,'').replace(/^สทล\./,'')}</b></div></div>`}).join('')+'</div>';
+ /* รายแขวง */
+ let L=rows.filter(r=>!S.q||r.d.includes(S.q)).map(r=>{const a=sum(r);return{r:r.r,d:r.d,a:a[0],b:a[1],c:a[2],t:tot(a),p:pc(a),A:a}}).filter(x=>x.t>0);
+ L.sort(SO[S.so]||SO.d);
+ const mt=Math.max(1,...L.map(x=>x.t));
+ $('rc').textContent=S.r||'ทุก สทล.';$('cn').textContent='('+L.length+' แขวง)';
+ $('dl').innerHTML=L.length?L.map(x=>`<div class="dr" style="background:linear-gradient(90deg,color-mix(in srgb,var(--no) ${Math.round((x.b+x.c)*30/x.t)}%,transparent),transparent 70%)"><div class="lb"><a class="lk" data-det="${x.d}">${x.d}</a></div><div class="hb"><div style="width:${x.t*100/mt}%;min-width:8px">${sb(x.A,'d:'+x.r+'|'+x.d)}</div></div><div class="tn">${x.t}</div><div class="pc">${x.p}%</div></div>`).join(''):'<p class="em">ไม่พบข้อมูล</p>'}
+document.addEventListener('click',e=>{
+ const dl=e.target.closest('[data-det]');if(dl){openDet(dl.dataset.det,dl.dataset.dt||S.t);return}
+ if(e.target.closest('.md')){if(e.target.classList.contains('md')||e.target.classList.contains('x'))$('md').classList.remove('on');return}
+ const sg=e.target.closest('[data-s]');if(sg){openD(sg);return}
+ const r=e.target.closest('[data-r]'),t=e.target.closest('[data-t]');
+ if(r){const g=r.dataset.r;S.r=S.r===g?'':g;render()}
+ else if(t){S.t=S.t===t.dataset.t?'':t.dataset.t;render()}});
+$('q').oninput=e=>{S.q=e.target.value.trim();AN=false;render()};
+$('so').onchange=e=>{S.so=e.target.value;AN=false;render()};
+$('rs').onclick=()=>{S.r=S.t=S.q='';S.so='d';$('so').value='d';$('q').value='';render()};
+function setTheme(m){document.documentElement.dataset.theme=m}
+$('tg').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+setTheme('light');
+const tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
+document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[title],[data-tip]');if(!el){tip.classList.remove('on');return}
+ if(el.hasAttribute('title')){el.dataset.tip=el.getAttribute('title');el.removeAttribute('title')}tip.textContent=el.dataset.tip;tip.classList.add('on')});
+document.addEventListener('mousemove',e=>{if(!tip.classList.contains('on'))return;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'});
+document.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+function burst(){for(let i=0;i<22;i++){const c=document.createElement('span');c.className='cf';c.style.background=['#55d9a6','#ff7c9c','#ffc84a','#6a5de6','#8fd3ff'][i%5];c.style.width='9px';c.style.height='14px';c.style.borderRadius='2px';c.style.left=(25+Math.random()*50)+'vw';c.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2800)}}
+function togglePM(){const b=$('pm');if(PM){clearInterval(PM);PM=null;document.body.classList.remove('pm');b.textContent='โหมดนำเสนอ';if(document.fullscreenElement)document.exitFullscreen();return}
+ if(!D.length)return;const seq=['',...new Set(D.map(r=>r.r))];let i=0;document.body.classList.add('pm');b.textContent='หยุดนำเสนอ';
+ if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+ const step=()=>{if($('md').classList.contains('on'))return;S.r=seq[i++%seq.length];S.t='';render()};step();PM=setInterval(step,6000)}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&PM)togglePM()});
+$('pm').onclick=togglePM;$('sn').onclick=()=>snap();
+let H2=null;const loadH=()=>H2||(H2=new Promise((ok,no)=>{if(window.html2canvas)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=()=>{H2=null;no(new Error('load'))};document.head.appendChild(s)}));
+async function snap(){const b=$('sn'),t0=b.textContent;b.disabled=true;b.textContent='กำลังสร้างภาพ...';tip.classList.remove('on');
+ try{await loadH();const sz=[...document.querySelectorAll('.dc svg')].map(e=>e.getBoundingClientRect().width),cs=getComputedStyle(document.documentElement),card=cs.getPropertyValue('--card');
+  const cv=await html2canvas(document.body,{scale:2,backgroundColor:getComputedStyle(document.body).backgroundColor,windowWidth:innerWidth,windowHeight:innerHeight,onclone:d=>{d.querySelectorAll('.dc svg').forEach((e,i)=>{e.style.width=e.style.height=sz[i]+'px'});d.querySelectorAll('.k,.chip,.vc.sel,.dc.sel,.dr').forEach(e=>{e.style.background=card})}});
+  const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='dashboard_'+new Date().toISOString().slice(0,10)+'.png';document.body.appendChild(a);a.click();a.remove()}
+ catch(e){console.error(e);alert('บันทึกภาพไม่สำเร็จ — ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อโหลดไลบรารี html2canvas')}
+ b.disabled=false;b.textContent=t0}
+function openD(sg){const par=sg.parentNode,s=+sg.dataset.s,i0=par.dataset.sc.indexOf(':'),k=par.dataset.sc.slice(0,i0),v=par.dataset.sc.slice(i0+1);
+ const SN=['คำขอครบถ้วน','ยังไม่ยื่นคำขอ','แก้ไขคำขอ'];let rows,title,sub='';
+ if(k==='t'){const i=+v;title=T[i][0];sub='แยกรายแขวง'+(S.r?' ภายใน '+S.r:'');rows=D.filter(r=>!S.r||r.r===S.r).map(r=>({l:r.d,m:r.r,a:r.v[i]}))}
+ else{const[g,d]=v.split('|');title=d;sub=g+' · แยกตามประเภทป่า';const r=D.find(x=>x.r===g&&x.d===d);rows=T.map((x,i)=>({l:x[0],m:x[1],a:r.v[i]}))}
+ rows=rows.filter(x=>x.a[0]+x.a[1]+x.a[2]>0).sort((x,y)=>y.a[s]-x.a[s]);
+ const A=[0,0,0];rows.forEach(x=>x.a.forEach((y,j)=>A[j]+=y));const c=j=>j===s?' class="h"':'';
+ $('mb').className='mb';$('mb').innerHTML=`<button class="x">×</button><h3>${title}</h3><div class="sub">${sub} · เน้น: <b>${SN[s]}</b></div><div style="overflow:auto"><table><thead><tr><th>${k==='d'?'ประเภทป่า':'แขวง'}</th><th${c(0)}>ครบถ้วน</th><th${c(1)}>ยังไม่ยื่น</th><th${c(2)}>แก้ไข</th><th>รวม</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${k!=='d'?`<a class="lk" data-det="${x.l}" data-dt="${k==='t'?v:''}">${x.l}</a>`:x.l}${x.m?`<small style="color:var(--mu)"> · ${x.m}</small>`:''}</td><td${c(0)}>${n(x.a[0])}</td><td${c(1)}>${n(x.a[1])}</td><td${c(2)}>${n(x.a[2])}</td><td>${tot(x.a)}</td></tr>`).join('')}</tbody><tfoot><tr><td>รวม</td><td>${A[0]}</td><td>${A[1]}</td><td>${A[2]}</td><td>${tot(A)}</td></tr></tfoot></table></div>`;
+ $('md').classList.add('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('md').classList.remove('on')});
+function cu(){document.querySelectorAll('.k .n').forEach(el=>{const v=+el.dataset.v;if(!document.body.classList.contains('an')){el.textContent=v.toLocaleString('th-TH');return}const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(v*(1-Math.pow(1-p,3))).toLocaleString('th-TH');if(p<1)requestAnimationFrame(f);else el.classList.add('bn')};f(t0)})}
+function parse(txt,cb){let f=[],c='',q=0;for(let i=0;i<txt.length;i++){const ch=txt[i];
+ if(q){if(ch==='"'){if(txt[i+1]==='"'){c+='"';i++}else q=0}else c+=ch}
+ else if(ch==='"')q=1;else if(ch===','){f.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;f.push(c);cb(f);f=[];c=''}else c+=ch}
+ if(c||f.length){f.push(c);cb(f)}}
+/* กลุ่มประเภทป่า: 0-4 = ประเภทที่ต้องยื่นคำขอ (ตรงกับ T), 5 = พื้นที่กรมอุทยานฯ (ซ้อนทับ = 1 คำขอ ตกหล่นทั้งหมด) */
+const TM={'ป่าสงวนแห่งชาติ':0,'ป่าชายเลนในเขตป่าสงวนแห่งชาติ':1,'ป่าชายเลน':2,'ป่าไม้ถาวร':4,'อุทยานแห่งชาติ':5,'เขตรักษาพันธุ์สัตว์ป่า':5,'เขตห้ามล่าสัตว์ป่า':5,'วนอุทยาน':5};
+const PARK_TYPES=['อุทยานแห่งชาติ','เขตรักษาพันธุ์สัตว์ป่า','เขตห้ามล่าสัตว์ป่า','วนอุทยาน'];
+const gi=s=>s.startsWith('ป่าไม้ตามมาตรา 4(1)')?3:(Object.prototype.hasOwnProperty.call(TM,s)?TM[s]:-1);
+const GN=T.map(x=>x[0]),OK='คำขอครบถ้วน',NO='ยังไม่ยื่นคำขอ';
+const dec=b=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(_){return new TextDecoder('windows-874').decode(b)}};
+const setSrc=x=>{$('src').textContent=x};
+function fromCSV(s){const nm=x=>(x||'').trim(),AGG={},AGB={},dt={},rg={},recs=[],districtRoutes=new Map();let I=null;
+ if(s.charCodeAt(0)===0xFEFF)s=s.slice(1);
+ parse(s,r=>{if(r.length<9)return;
+  if(!I){const h=r.map(nm);I={};['route','route_name','km_start','csv_type','csv_name','Target_Agc','type','status','district_n','division_n','PROV_NAM_T','x_start','y_start','x_end','y_end','o_km_start','o_km_end'].forEach(k=>I[k]=h.indexOf(k));
+   if(['route','csv_type','status','district_n','division_n','PROV_NAM_T'].some(k=>I[k]<0))throw new Error('format');return}
+  const g=k=>I[k]<0?'':nm(r[I[k]]),gp=gi(g('csv_type')),z=g('division_n');if(!/^สทล\.\s*\d/.test(z))return;
+  const district=g('district_n'),route=g('route');
+  if(route){if(!districtRoutes.has(district))districtRoutes.set(district,new Set());districtRoutes.get(district).add(route)}
+  if(gp<0)return;
+  const pv=g('PROV_NAM_T').replace(/^จ\./,'');
+  recs.push({gp,z,d:g('district_n'),pv,k:g('route')+'\t'+pv,ag:g('Target_Agc'),st:gp===5?NO:g('status'),
+   det:{r:g('route'),rn:g('route_name'),pv,g:gp,parkType:gp===5?g('csv_type'):'',a:g('csv_name'),xs:g('x_start'),ys:g('y_start'),xe:g('x_end'),ye:g('y_end'),ag:g('Target_Agc'),y:g('type'),s:g('km_start'),os:g('o_km_start'),oe:g('o_km_end')}})});
+ /* กฎ ป.84-1: ทางหลวง+จังหวัดเดียวกันที่ซ้อนทับทั้ง ป่าไม้ตามมาตรา 4(1) และ ป่าไม้ถาวร ต้องยื่น 2 คำขอ
+    ถ้ายื่นจริงเพียง 1 คำขอ (มีหน่วยงานผู้ยื่นเพียงหน่วยงานเดียว) ให้ถือว่ายื่นเฉพาะมาตรา 4(1) → ป่าไม้ถาวรตีเป็นตกหล่น */
+ const pr={};recs.forEach(o=>{if(o.gp===3||o.gp===4)(pr[o.k]=pr[o.k]||[]).push(o)});
+ for(const k in pr){const L=pr[k];if(!L.some(o=>o.gp===3&&o.st===OK)||!L.some(o=>o.gp===4))continue;
+  if(new Set(L.filter(o=>o.st===OK).map(o=>o.ag)).size<2)L.forEach(o=>{if(o.gp===4&&o.st===OK)o.st=NO})}
+ recs.forEach(o=>{const{d,st,gp,k}=o;rg[d]=o.z;
+  const a=AGG[d]||(AGG[d]={}),c=a[k]||(a[k]=[0,1,2,3,4,5].map(()=>[0,0,0])),x=c[gp];x[0]++;if(st===OK)x[1]++;else if(st===NO)x[2]++;
+  const ag=o.ag||'(ไม่ระบุหน่วยงาน)',b0=AGB[d]||(AGB[d]={}),b1=b0[k]||(b0[k]={}),b2=b1[ag]||(b1[ag]=[0,1,2,3,4,5].map(()=>[0,0,0])),y=b2[gp];y[0]++;if(st===OK)y[1]++;else if(st===NO)y[2]++;
+  (dt[d]=dt[d]||[]).push(Object.assign({st},o.det))});
+ const V={};for(const d in AGG){const v=T.map(()=>[0,0,0]);let any=0;
+  for(const k in AGG[d])AGG[d][k].forEach((x,g)=>{if(x[1]+x[2]===0)return;v[g][x[2]===0?0:x[1]===0?1:2]++;any=1});if(any)V[d]=v}
+ const nd=Object.keys(V).map(d=>({r:rg[d],d,v:V[d]})).sort((a,b)=>a.r.localeCompare(b.r)||a.d.localeCompare(b.d,'th'));
+ if(!nd.length)throw new Error('empty');D=nd;AG=AGG;AGA=AGB;DET=dt;DISTRICT_ROUTES=districtRoutes;S.r=S.t='';init();return recs.length}
+
+/* ===== หน้าต่างรายแขวง: สรุปตามแบบฟอร์ม + รายละเอียดรายพื้นที่ ===== */
+function openDet(d,t,s){X={d,t:t===undefined?'':t,s:s||'',v:'f'};drawDet();$('md').classList.add('on')}
+function setV(v){X.v=v;drawDet()}
+function detF(){X.t=$('dft').value;X.s=$('dfs').value;drawDet()}
+function drawDet(){const d=X.d,reg=(D.find(r=>r.d===d)||{}).r||'';
+ $('mb').className='mb form';
+ $('mb').innerHTML=`<button class="x">×</button><h3>${d}</h3><div class="sub">${reg}</div><div class="tabs"><button class="${X.v==='f'?'on':''}" onclick="setV('f')">สรุปตามแบบฟอร์ม</button><button class="${X.v==='d'?'on':''}" onclick="setV('d')">รายละเอียดรายพื้นที่</button><button class="xb" id="xb" onclick="exportX()">Export Excel</button></div>${X.v==='f'?formT(d):listT(d)}`}
+const GO=[3,4,0,2,1],NOAG='(ไม่ระบุหน่วยงาน)';
+const areaType=x=>x.parkType||GN[x.g];
+const agRank=a=>a===NOAG?9:/^สจป/.test(a)?0:/^สบอ/.test(a)?1:/^กรมป่าไม้/.test(a)?2:3;
+const agCmp=(p,q)=>{const rp=agRank(p),rq=agRank(q);if(rp!==rq)return rp-rq;const np=+(p.match(/\d+/)||[0])[0],nq=+(q.match(/\d+/)||[0])[0];if(np!==nq)return np-nq;const bp=/สาขา/.test(p)?1:0,bq=/สาขา/.test(q)?1:0;return bp-bq||p.localeCompare(q,'th')};
+const NOTE='1 คำขอ = 1 ทางหลวง × 1 จังหวัด × 1 ประเภทป่า · 1 แถว = 1 ทางหลวง (รวมทุกจังหวัด) · "ยื่น" = ช่วงซ้อนทับที่คำขอครบถ้วน · "ช่วงที่ตกหล่น" = ช่วงซ้อนทับที่ยังไม่ยื่น · แก้ไขคำขอ = ยื่นแล้วบางช่วง · ป่าไม้ตามมาตรา 4(1) + ป่าไม้ถาวร ในทางหลวง/จังหวัดเดียวกัน ต้องยื่น ป.84-1 2 คำขอ หากยื่นเพียง 1 คำขอ (หน่วยงานเดียว) ถือว่ายื่นเฉพาะมาตรา 4(1) ป่าไม้ถาวรตีเป็นตกหล่น · ไม่รวมเขตปฏิรูปที่ดิน (ส.ป.ก.)';
+/* โมเดลข้อมูลตารางตามแบบฟอร์ม (ใช้ร่วมกันทั้งหน้าจอและ Excel) : 1 แถว = ทางหลวง × จังหวัด, คอลัมน์ขวา = หน่วยงาน × ประเภทป่า */
+function formModel(d){const a=AG[d]||{},b=AGA[d]||{};
+ const ks=Object.keys(a).sort((p,q)=>{const x=p.split('\t'),y=q.split('\t');return (+x[0]||0)-(+y[0]||0)||x[0].localeCompare(y[0])||x[1].localeCompare(y[1],'th')});
+ if(!ks.length)return null;
+ const routeKeys=new Map(),units=SUMMARY_DEPARTMENTS.map(()=>new Map());
+ const need=SUMMARY_DEPARTMENTS.map(()=>new Map());
+ for(const k of ks){
+  const [route]=k.split('\t');
+  if(!routeKeys.has(route))routeKeys.set(route,[]);
+  routeKeys.get(route).push(k);
+  for(const [agency,types] of Object.entries(b[k]||{}))for(const g of GO){
+   const x=types[g];
+   if(!x[0])continue;
+   const dept=formDepartment(g),ag=formAgency(d,agency,dept);
+   if(!units[dept].has(ag))units[dept].set(ag,new Set());
+   units[dept].get(ag).add(g);
+   if(!x[2])continue;
+   if(!need[dept].has(ag))need[dept].set(ag,new Map());
+   const counts=need[dept].get(ag);
+   counts.set(g,(counts.get(g)||0)+1);
+  }
+ }
+ if(!units[0].size)units[0].set('กรมป่าไม้',new Set([3,4,0]));
+ if(!units[1].size)units[1].set(formAgency(d,SUMMARY_DEPARTMENTS[1],1),new Set());
+ units[1].forEach(types=>{types.add(2);types.add(1)});
+ const cols=[],departments=units.map((agencies,dept)=>{
+  const i=cols.length;
+  [...agencies].sort(([p],[q])=>agCmp(p,q)).forEach(([ag,types])=>{
+   GO.filter(g=>types.has(g)).forEach(g=>cols.push({ag,g,dept}));
+  });
+  return{i,n:cols.length-i,heading:SUMMARY_DEPARTMENTS[dept]};
+ });
+ const routes=[...new Set([...(DISTRICT_ROUTES.get(d)||[]),...routeKeys.keys()])]
+  .sort((p,q)=>(+p||0)-(+q||0)||p.localeCompare(q));
+ const TL=[0,0,0,0],TR=cols.map(()=>[0,0,0]),overlap=[false,false];
+ const rows=routes.map(r=>{
+  const q=[0,0,0,0],byAgency=SUMMARY_DEPARTMENTS.map(()=>new Map());
+  for(const k of routeKeys.get(r)||[]){
+   for(const g of GO){
+    const [,ok,no]=a[k][g];
+    if(!ok&&!no)continue;
+    const status=no===0?1:ok===0?2:3;
+    q[0]++;
+    q[status]++;
+   }
+   for(const [agency,types] of Object.entries(b[k]||{}))for(const g of GO){
+    const x=types[g];
+    if(!x[0])continue;
+    const dept=formDepartment(g),ag=formAgency(d,agency,dept);
+    overlap[dept]=true;
+    if(!byAgency[dept].has(ag))byAgency[dept].set(ag,T.map(()=>[0,0,0]));
+    const target=byAgency[dept].get(ag)[g];
+    x.forEach((count,j)=>target[j]+=count);
+   }
+  }
+  q.forEach((count,j)=>TL[j]+=count);
+  const c=cols.map(({ag,g,dept},j)=>{
+   const v=byAgency[dept].get(ag)?.[g]||[0,0,0];
+   v.forEach((count,k)=>TR[j][k]+=count);
+   const cl=!v[0]?'fz':!v[2]&&v[1]?'fa':v[2]&&!v[1]?'fb':v[2]?'fp':'fz';
+   return{v,cl:[cl,cl,cl]};
+  });
+  return{r,q,c};
+ });
+ return{cols,departments,rows,routes,TL,TR,need,overlap}}
+const grpOf=cols=>{const groups=[];cols.forEach((c,i)=>{
+ const last=groups[groups.length-1];
+ if(last&&last.ag===c.ag&&last.dept===c.dept)last.n++;
+ else groups.push({ag:c.ag,dept:c.dept,n:1,i});
+});return groups};
+const SUMMARY_DEPARTMENTS=['กรมป่าไม้','กรมทรัพยากรทางทะเลและชายฝั่ง'];
+const WIANG_SA='ขท.สุราษฎร์ธานีที่ 3 (เวียงสระ)';
+const WIANG_SA_MARINE='สทช.ที่ 4 (สุราษฎร์ธานี)';
+const formDepartment=g=>g===1||g===2?1:0;
+const formAgency=(d,ag,dept)=>dept===1&&d===WIANG_SA&&ag===SUMMARY_DEPARTMENTS[1]?WIANG_SA_MARINE:ag;
+const formType=g=>g===2?'ป่าชายเลนนอกเขตป่าสงวน':g===1?'ป่าชายเลนในเขตป่าสงวน':GN[g];
+const SUMMARY_TYPES=['ป่าสงวน','ป่าชายเลนในเขตป่าสงวน','ป่าชายเลนนอกเขตป่าสงวน','ป่า84','ป่าถาวร'];
+const FORM_HEADING='จำนวนช่วงของพื้นที่ซ้อนทับจำแนกตามประเภทป่า (1 ประเภทป่า ต่อ 1 คำขอ)';
+const htmlText=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+function execT(d,M){const[t,ok,no,pa]=M.TL,add=no+pa;
+ const items=[`มีสายทาง ${DISTRICT_ROUTES.get(d)?.size??M.routes.length} สายทาง`,
+  `ต้องยื่น ${t} คำขอ ยื่นแล้ว ${ok} คำขอ`,
+  `ต้องยื่นเพิ่ม ${add}${add?' โดยยื่นที่':''}`];
+ const sections=SUMMARY_DEPARTMENTS.map((heading,i)=>{
+  const lines=[...M.need[i]].sort(([p],[q])=>agCmp(p,q)).map(([agency,counts])=>{
+   const types=[...counts].sort(([p],[q])=>p-q);
+   const total=types.reduce((sum,[,n])=>sum+n,0);
+   const name=agency.replace(/^สจป.ที่s*(?=d)/,'สจป.').replace(/^สทช.ที่ /,'สทช. ');
+   return `${name} ${total} คำขอ คือ ${types.map(([g,n])=>`${SUMMARY_TYPES[g]} ${n} คำขอ`).join(', ')}`});
+  const hasOverlap=M.overlap[i];
+  const office=i===1&&d===WIANG_SA?'สทช. 4 (สุราษฎร์ธานี) ':'';
+  const note=lines.length?'':hasOverlap?'– ไม่มีคำขอที่ต้องยื่นเพิ่ม –':'– ไม่มีพื้นที่ซ้อนทับ –';
+  return{heading,lines,note,office}});
+ return{h:d,items,sections}}
+function formT(d){const M=formModel(d);if(!M)return '<p>ไม่มีข้อมูล</p>';const{cols,departments,rows,TL,TR}=M,v=x=>x?x:'-',NC=cols.length,G=grpOf(cols),as=new Set(G.map(g=>g.i));
+ const cg=i=>as.has(i)?' ga':' g';let h='';
+ rows.forEach(R=>{h+=`<tr><td><b>${R.r}</b></td><td>${v(R.q[0])}</td><td class="${R.q[1]?'fa':''}">${v(R.q[1])}</td><td class="${R.q[2]?'fb':''}">${v(R.q[2])}</td><td class="${R.q[3]?'fp':''}">${v(R.q[3])}</td><td class="gp"></td>`+R.c.map((c,j)=>c.v.map((x,i)=>`<td class="${c.cl[i]}${i===0?cg(j):''}">${v(x)}</td>`).join('')).join('')+'</tr>'});
+ h+=`<tr class="tt"><td>รวม</td><td>${v(TL[0])}</td><td>${v(TL[1])}</td><td>${v(TL[2])}</td><td>${v(TL[3])}</td><td class="gp"></td>`+TR.map((x,j)=>`<td class="${cg(j).trim()}">${v(x[0])}</td><td>${v(x[1])}</td><td>${v(x[2])}</td>`).join('')+'</tr>';
+ const hd=`<thead><tr><th rowspan="5">หมายเลข<br>ทางหลวง</th><th rowspan="5">จำนวนคำขอ<br>ทั้งหมดที่ต้องยื่น<br><small>(1 คำขอต่อ 1 ประเภทป่า/จังหวัด)</small></th><th colspan="3">สถานะการยื่นคำขอตามประเภทป่า/จำนวนคำขอ</th><th rowspan="5" class="gp"></th><th colspan="${NC*3}" class="ga">${FORM_HEADING}</th></tr>`
+  +`<tr><th rowspan="4">คำขอครบถ้วน<br>(จำนวนคำขอ)</th><th colspan="2">คำขอไม่สมบูรณ์</th>${departments.map(g=>`<th colspan="${g.n*3}" class="ga">${g.heading}</th>`).join('')}</tr>`
+  +`<tr><th rowspan="3">ยังไม่ยื่น<br>คำขอ</th><th rowspan="3">แก้ไขคำขอที่ยื่นแล้ว<br><small>(ช่วงพื้นที่ซ้อนทับไม่ครบ)</small></th>${G.map(g=>`<th colspan="${g.n*3}" class="ga">${htmlText(g.ag)}</th>`).join('')}</tr>`
+  +`<tr>${cols.map((c,i)=>`<th colspan="3" class="${as.has(i)?'ga':'g'}">${formType(c.g)}</th>`).join('')}</tr>`
+  +`<tr>${cols.map((c,i)=>`<th class="${as.has(i)?'ga':'g'}">พื้นที่<br>ซ้อนทับ</th><th>ยื่น</th><th>ช่วงที่<br>ตกหล่น</th>`).join('')}</tr></thead>`;
+ const W=70+96+84+80+120+8+NC*3*46,E=execT(d,M);
+ const ex=`<div class="exe"><h4>${htmlText(E.h)}</h4><ul>${E.items.map(x=>`<li>${htmlText(x)}</li>`).join('')}</ul>${E.sections.map(({heading,lines,note,office})=>`<section class="summary-agencies"><h4>${heading}</h4>${lines.map(y=>`<div>${htmlText(y)}</div>`).join('')}${note?`<div>${office}<em>${note}</em></div>`:''}</section>`).join('')}</div>`;
+ return `${ex}<div style="overflow:auto;margin-top:12px"><table class="ft" style="width:${W}px"><colgroup><col style="width:70px"><col style="width:96px"><col style="width:84px"><col style="width:80px"><col style="width:120px"><col style="width:8px">${cols.map(()=>'<col style="width:46px"><col style="width:46px"><col style="width:46px">').join('')}</colgroup>${hd}<tbody>${h}</tbody></table></div><p class="note">${NOTE}</p>`}
+function listRows(d){const all=DET[d]||[];
+ return all.filter(x=>(X.t===''||x.g==X.t)&&(!X.s||x.st===X.s)).sort((a,b)=>(+a.r||0)-(+b.r||0)||a.pv.localeCompare(b.pv,'th')||a.g-b.g||(+a.os||+a.s||0)-(+b.os||+b.s||0))}
+function listT(d){const all=DET[d]||[],z='<span class="z">-</span>',f0=v=>v===''?'':Math.round(+v),cl={[OK]:'a',[NO]:'b'};
+ const L=listRows(d),SS=[...new Set(all.map(x=>x.st))];let h='',cur='',pv0='';
+ L.forEach(x=>{const rk=x.r+'|'+x.rn;if(rk!==cur){if(cur)h+='</tbody></table>';cur=rk;pv0='';h+=`<h4>ทางหลวงหมายเลข ${x.r} <small>${x.rn}</small></h4><table class="dt"><thead><tr><th>จังหวัด</th><th>ประเภทป่า / พื้นที่</th><th>กม.เข้าป่า</th><th>กม.ออกป่า</th><th>พิกัดเริ่ม (E, N)</th><th>พิกัดสิ้นสุด (E, N)</th><th>ยื่นหน่วยงาน</th><th>แบบ</th><th>สถานะ</th></tr></thead><tbody>`}
+  const nw=pv0&&pv0!==x.pv;pv0=x.pv;
+  h+=`<tr class="${nw?'pn':''}"><td>${x.pv}</td><td>${areaType(x)}<small> ${x.a}</small></td><td>${km(x.os)||z}</td><td>${km(x.oe)||z}</td><td>${f0(x.xs)}, ${f0(x.ys)}</td><td>${f0(x.xe)}, ${f0(x.ye)}</td><td>${x.ag||z}</td><td>${x.y||z}</td><td><span class="bd ${cl[x.st]||'z'}">${{[OK]:'',[NO]:''}[x.st]||''}${x.st||'-'}</span></td></tr>`});
+ if(cur)h+='</tbody></table>';
+ return `<div class="tb2"><select id="dft" onchange="detF()"><option value="">ทุกประเภทป่า</option>${GN.map((t,i)=>`<option value="${i}"${String(X.t)===String(i)?' selected':''}>${t}</option>`).join('')}</select><select id="dfs" onchange="detF()"><option value="">ทุกสถานะ</option>${SS.map(s=>`<option${X.s===s?' selected':''}>${s}</option>`).join('')}</select><span class="sub" style="margin:0">${L.length} รายการ · กม. = กม.+เมตร (จาก o_km_start / o_km_end) · พิกัดเป็น UTM (เมตร)</span></div><div style="overflow:auto">${h||'<p>ไม่มีรายการ</p>'}</div>`}
+
+/* ===== Export Excel (ExcelJS โหลดเมื่อกดปุ่ม) ===== */
+let XL=null;
+const loadX=()=>XL||(XL=new Promise((ok,no)=>{if(window.ExcelJS)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';s.onload=ok;s.onerror=()=>{XL=null;no(new Error('load'))};document.head.appendChild(s)}));
+const BC={k:{argb:'FF000000'},t:{argb:'FF5A5A72'},h:{argb:'FFB8B8C8'}};
+const bst=s=>s?{style:s[0],color:BC[s[1]]}:undefined;
+const FILL={fa:'FFC4F1DF',fb:'FFFFD7DF',fp:'FFFFE9B6',fz:'FFF2F2F5',fn:'FFEEECFD',hd:'FFE6E3FA',gp:'FFD9D9E3'};
+const fl=k=>({type:'pattern',pattern:'solid',fgColor:{argb:FILL[k]}});
+function xForm(wb,d,reg){const M=formModel(d),ws=wb.addWorksheet('สรุปตามแบบฟอร์ม');
+ if(!M){ws.getCell('A1').value='ไม่มีข้อมูล';return}
+ const{cols,departments,rows,TL,TR}=M,G=grpOf(cols),NC=6+cols.length*3,H0=2,DR0=7,TRW=DR0+rows.length,NF='0;-0;"-"';
+ const E=execT(d,M),mc=Math.min(NC,18);let nr=1;
+ const line=(t,o={})=>{const x=ws.getCell(nr,1);x.value=t;x.font={name:'Sarabun',size:o.size||10,bold:!!o.b,italic:!!o.i,color:o.c?{argb:o.c}:undefined};x.alignment={wrapText:true,vertical:'top',horizontal:'left'};ws.mergeCells(nr,1,nr,mc);ws.getRow(nr).height=o.h||(Math.ceil(t.length/(mc*9))*15+4);nr++};
+ line(E.h,{b:1,size:11,h:24});E.items.forEach(t=>line('- '+t));
+ E.sections.forEach(({heading,lines,note,office})=>{
+  nr++;line(heading,{b:1,size:11});lines.forEach(t=>line(t));
+  if(note)line(office+note,{i:1})});
+ nr++;
+ const offset=nr-1,row=r=>ws.getRow(offset+r);
+ const C=(r,c)=>ws.getCell(offset+r,c),set=(r,c,v,o={})=>{const x=C(r,c);x.value=v;x.alignment={horizontal:'center',vertical:'middle',wrapText:true};x.font={name:'Sarabun',size:10,bold:!!o.b};if(o.f)x.fill=fl(o.f);if(o.nf)x.numFmt=o.nf;return x};
+ const mg=(r1,c1,r2,c2)=>ws.mergeCells(offset+r1,c1,offset+r2,c2),left=x=>{x.alignment={horizontal:'left',vertical:'middle'}};
+ [11,17,13,11,13,1.5].forEach((w,i)=>ws.getColumn(i+1).width=w);for(let c=7;c<=NC;c++)ws.getColumn(c).width=9;
+ set(1,1,d);left(C(1,1));C(1,1).font={name:'Sarabun',size:13,bold:true};mg(1,1,1,NC);row(1).height=24;
+ set(2,1,'หมายเลข\nทางหลวง',{b:1,f:'hd'});
+ set(2,2,'จำนวนคำขอ\nทั้งหมดที่ต้องยื่น\n(1 คำขอต่อ 1 ประเภทป่า/จังหวัด)',{b:1,f:'hd'});
+ set(2,3,'สถานะการยื่นคำขอตามประเภทป่า/จำนวนคำขอ',{b:1,f:'hd'});mg(2,3,2,5);
+ set(2,6,'',{f:'gp'});[1,2,6].forEach(c=>mg(2,c,6,c));
+ set(2,7,FORM_HEADING,{b:1,f:'hd'});mg(2,7,2,NC);
+ set(3,3,'คำขอครบถ้วน\n(จำนวนคำขอ)',{b:1,f:'hd'});mg(3,3,6,3);
+ set(3,4,'คำขอไม่สมบูรณ์',{b:1,f:'hd'});mg(3,4,3,5);
+ set(4,4,'ยังไม่ยื่น\nคำขอ',{b:1,f:'hd'});mg(4,4,6,4);
+ set(4,5,'แก้ไขคำขอที่ยื่นแล้ว\n(ช่วงพื้นที่ซ้อนทับไม่ครบ)',{b:1,f:'hd'});mg(4,5,6,5);
+ const gS=new Set(),tyS=new Set();
+ departments.forEach(g=>{const s=7+g.i*3;set(3,s,g.heading,{b:1,f:'hd'});mg(3,s,3,s+g.n*3-1)});
+ G.forEach(g=>{const s=7+g.i*3;gS.add(s);set(4,s,g.ag,{b:1,f:'hd'});mg(4,s,4,s+g.n*3-1)});
+ cols.forEach((c,j)=>{const s=7+j*3;tyS.add(s);set(5,s,formType(c.g),{b:1,f:'hd'});mg(5,s,5,s+2);['พื้นที่\nซ้อนทับ','ยื่น','ช่วงที่\nตกหล่น'].forEach((t,i)=>set(6,s+i,t,{b:1,f:'hd'}))});
+ [30,28,37,39,32].forEach((h,i)=>{row(i+2).height=h});
+ rows.forEach((R,i)=>{const r=DR0+i;row(r).height=18;
+  set(r,1,+R.r||R.r,{b:1});set(r,2,R.q[0],{nf:NF});set(r,3,R.q[1],{nf:NF,f:R.q[1]?'fa':null});set(r,4,R.q[2],{nf:NF,f:R.q[2]?'fb':null});set(r,5,R.q[3],{nf:NF,f:R.q[3]?'fp':null});set(r,6,'',{f:'gp'});
+  R.c.forEach((g,j)=>g.v.forEach((x,k)=>set(r,7+j*3+k,x,{nf:NF,f:g.cl[k]})))});
+ row(TRW).height=20;set(TRW,1,'รวม',{b:1});TL.forEach((x,i)=>set(TRW,2+i,x,{b:1,nf:NF}));set(TRW,6,'',{f:'gp'});
+ TR.forEach((g,j)=>g.forEach((x,k)=>set(TRW,7+j*3+k,x,{b:1,nf:NF})));
+ const topS=r=>r===H0?['thick','k']:r===DR0?['medium','k']:r===TRW?['medium','k']:r<DR0?['thin','k']:['thin','t'];
+ const botS=r=>r===TRW?['thick','k']:topS(r+1);
+ const lefS=c=>(c===1||c===6||c===7||gS.has(c))?['thick','k']:(c===3||tyS.has(c))?['medium','k']:['thin','t'];
+ const rigS=c=>c===NC?['thick','k']:lefS(c+1);
+ for(let r=H0;r<=TRW;r++)for(let c=1;c<=NC;c++)C(r,c).border={top:bst(topS(r)),left:bst(lefS(c)),bottom:bst(botS(r)),right:bst(rigS(c))};
+ ws.views=[{state:'frozen',xSplit:6,ySplit:0}];
+ nr=offset+TRW+2;
+ line('หมายเหตุ: '+NOTE,{i:1,size:8,c:'FFA8A8BC',h:Math.ceil(NOTE.length/(mc*11))*12+4})}
+function xList(wb,d,reg){const ws=wb.addWorksheet('รายละเอียดรายพื้นที่'),L=listRows(d),NC=14,H0=3,f0=v=>v===''?'':Math.round(+v);
+ const W=[10,34,16,34,30,10,10,11,12,11,12,16,8,18];W.forEach((w,i)=>ws.getColumn(i+1).width=w);
+ ws.getCell(1,1).value=`${d} · ${reg} — รายละเอียดรายพื้นที่`;ws.getCell(1,1).font={name:'Sarabun',size:13,bold:true};ws.mergeCells(1,1,1,NC);ws.getRow(1).height=24;
+ const flt=[X.t!==''?'ประเภทป่า: '+GN[X.t]:'',X.s?'สถานะ: '+X.s:''].filter(Boolean).join(' · ')||'ทุกประเภทป่า · ทุกสถานะ';
+ ws.getCell(2,1).value=`${L.length} รายการ · ${flt} · กม. = กม.+เมตร (o_km_start / o_km_end) · พิกัด UTM (เมตร)`;ws.getCell(2,1).font={name:'Sarabun',size:9,italic:true,color:{argb:'FF7A7A99'}};ws.mergeCells(2,1,2,NC);
+ const HD=['ทางหลวง','ชื่อทางหลวง','จังหวัด','ประเภทป่า','ชื่อพื้นที่','กม.เข้าป่า','กม.ออกป่า','E เริ่ม','N เริ่ม','E สิ้นสุด','N สิ้นสุด','ยื่นหน่วยงาน','แบบ','สถานะ'];
+ HD.forEach((t,i)=>{const x=ws.getCell(H0,i+1);x.value=t;x.font={name:'Sarabun',size:10,bold:true};x.fill=fl('hd');x.alignment={horizontal:'center',vertical:'middle',wrapText:true}});ws.getRow(H0).height=24;
+ const ps=new Set();let pk='';
+ L.forEach((x,i)=>{const r=H0+1+i,k=x.r+'|'+x.pv;if(i>0&&k!==pk)ps.add(r);pk=k;
+  const vals=[+x.r||x.r,x.rn,x.pv,areaType(x),x.a,km(x.os),km(x.oe),f0(x.xs),f0(x.ys),f0(x.xe),f0(x.ye),x.ag,x.y,x.st];
+  vals.forEach((v,j)=>{const c=ws.getCell(r,j+1);c.value=v===''?null:v;c.font={name:'Sarabun',size:10};c.alignment={vertical:'middle',wrapText:j===1||j===3||j===4,horizontal:(j>=5&&j<=10)||j===0||j===12?'center':'left'};if(j>=7&&j<=10)c.numFmt='#,##0';
+   if(j===13){c.fill=fl(x.st===OK?'fa':x.st===NO?'fb':'fz')}})});
+ const LR=H0+L.length;
+ const topS=r=>r===H0?['medium','k']:r===H0+1?['medium','k']:ps.has(r)?['thin','t']:['hair','h'];
+ for(let r=H0;r<=Math.max(LR,H0);r++)for(let c=1;c<=NC;c++)ws.getCell(r,c).border={top:bst(r===H0?['thick','k']:topS(r)),bottom:bst(r===LR?['thick','k']:r===H0?['medium','k']:topS(r+1)),left:bst(c===1?['thick','k']:['hair','h']),right:bst(c===NC?['thick','k']:['hair','h'])};
+ ws.views=[{state:'frozen',xSplit:1,ySplit:H0}];if(L.length)ws.autoFilter={from:{row:H0,column:1},to:{row:LR,column:NC}}}
+async function exportX(){const b=$('xb'),t0=b.textContent;b.disabled=true;b.textContent='กำลังสร้างไฟล์...';
+ try{await loadX();const d=X.d,reg=(D.find(r=>r.d===d)||{}).r||'',wb=new ExcelJS.Workbook();wb.creator='Dashboard คำขอใช้ประโยชน์พื้นที่ป่าไม้';
+  xForm(wb,d,reg);xList(wb,d,reg);
+  const buf=await wb.xlsx.writeBuffer(),bl=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),u=URL.createObjectURL(bl),a=document.createElement('a');
+  a.href=u;a.download='คำขอป่าไม้_'+d.replace(/[\\\/:*?"<>|\s]+/g,'_')+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+ catch(e){console.error(e);alert('สร้างไฟล์ Excel ไม่สำเร็จ — ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต (ต้องโหลดไลบรารี ExcelJS) แล้วลองใหม่')}
+ const b2=$('xb');if(b2){b2.disabled=false;b2.textContent=t0}}
+
+setSrc('กำลังโหลดข้อมูล ...');
+fetch('data.csv',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{fromCSV(dec(b));setSrc('')}).catch(()=>{setSrc('โหลด data.csv ไม่ได้ — ตรวจสอบว่าไฟล์อยู่โฟลเดอร์เดียวกับหน้านี้ และเปิดผ่านลิงก์เว็บ');init()}).finally(()=>{$('dashboard').hidden=false});
+</script></body></html>
