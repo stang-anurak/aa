@@ -71,7 +71,7 @@ h2{margin:0 0 8px;font-size:17.5px;font-weight:700;color:var(--tx);flex:none}h2 
 .tabs .xb{margin-left:auto;background:#1f9d6b;color:#fff;border-color:#1f9d6b;font-weight:600}.tabs .xb:disabled{opacity:.6;cursor:wait}
 .tb2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
 /* ตารางสรุปตามแบบฟอร์ม: เส้นหนาตามไฟล์ Excel ต้นแบบ (กรอบนอก/หน่วยงาน 3px > ประเภทป่า 2px > ช่องย่อย 1px) */
-.ft{border-collapse:collapse;font-size:12px;table-layout:fixed;width:1340px;border:1.5px solid var(--fr)}
+.ft{border-collapse:collapse;font-size:12px;table-layout:fixed;width:1340px;border:2px solid var(--fr)}
 .ft th,.ft td{border:1px solid color-mix(in srgb,var(--tx) 16%,var(--card));padding:4px 6px;text-align:center!important;white-space:normal;position:static;width:auto}
 .ft th{background:color-mix(in srgb,var(--ac) 14%,var(--card));font-weight:600}.ft th small{font-weight:400;color:var(--mu)}
 .ft td.pv{text-align:left!important;white-space:nowrap}
@@ -85,15 +85,17 @@ h2{margin:0 0 8px;font-size:17.5px;font-weight:700;color:var(--tx);flex:none}h2 
 .exe ul{list-style-type:"-  "}.exe li{margin:3px 0}.exe .summary-agencies{margin-top:12px}
 .exe h4{margin:0 0 4px;font-size:14px}.exe h4.s2{margin-top:10px}.exe p{margin:2px 0 4px;font-size:14.5px}.exe ul{margin:2px 0 0 18px;padding:0}
 .ft .ga{border-left:2px solid var(--tx)}
+.ft thead tr:first-child th.ga,.ft tbody td.ga:nth-child(7),.ft tr.tt td.ga:nth-child(7){border-left-color:var(--fr)}
 .ft .g{border-left:1px solid color-mix(in srgb,var(--tx) 45%,var(--card))}
 .ft tr.rs td{border-top:1.5px solid var(--tx)}
-.ft thead th[rowspan],.ft thead tr:last-child th{border-bottom:2px solid var(--tx)}
-.ft .gp{background:var(--card);width:10px;padding:0;border-left:1px solid color-mix(in srgb,var(--tx) 26%,var(--card));border-right:0}
+.ft thead th[rowspan],.ft thead tr:last-child th{border-bottom:2px solid var(--fr)}
+.ft .gp{background:var(--card);width:10px;padding:0;border-left:2px solid var(--fr);border-right:0}
+.ft thead tr:first-child th.ga{border-bottom:2px solid var(--fr)}
 .ft thead tr:nth-child(2) th.ga{border-bottom:2px solid var(--tx)}
 .ft thead tr:nth-child(3) th.ga{border-bottom:1px solid var(--tx)}
 .ft .fa{background:color-mix(in srgb,var(--ok) 45%,var(--card))}.ft .fb{background:color-mix(in srgb,var(--no) 40%,var(--card))}.ft .fp{background:color-mix(in srgb,var(--pt) 55%,var(--card))}
 .ft .fz{background:color-mix(in srgb,var(--mu) 14%,var(--card));color:var(--mu)}.ft .fn{background:color-mix(in srgb,var(--ac) 14%,var(--card))}
-.ft tr.tt td{font-weight:700;border-top:1.5px solid var(--tx)}
+.ft tr.tt td{font-weight:700;border-top:2px solid var(--fr)}
 .note{font-size:10px;color:var(--mu);opacity:.65;margin:8px 0 0;line-height:1.45}
 .mb h4{margin:16px 0 6px;font-size:14px}.mb h4 small{color:var(--mu);font-weight:400}
 .dt{font-size:12.5px;table-layout:fixed;width:100%;min-width:1250px;border:2.5px solid var(--tx)!important}
