@@ -268,15 +268,15 @@ function burst(){for(let i=0;i<22;i++){const c=document.createElement('span');c.
 function togglePM(){const b=$('pm');if(PM){clearInterval(PM);PM=null;document.body.classList.remove('pm');b.textContent='โหมดนำเสนอ';if(document.fullscreenElement)document.exitFullscreen();return}
  if(!D.length)return;const seq=['',...new Set(D.map(r=>r.r))];let i=0;document.body.classList.add('pm');b.textContent='หยุดนำเสนอ';
  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
- const step=()=>{if($('md').classList.contains('on'))return;S.r=seq[i++%seq.length];S.t='';render()};step();PM=setInterval(step,6000)}
+ const step=f=>{if($('md').classList.contains('on'))return;S.r=seq[i++%seq.length];S.t='';AN=!!f;render()};step(true);PM=setInterval(step,8000)}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&PM)togglePM()});
 $('pm').onclick=togglePM;$('sn').onclick=()=>snap();
-let H2=null;const loadH=()=>H2||(H2=new Promise((ok,no)=>{if(window.html2canvas)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=()=>{H2=null;no(new Error('load'))};document.head.appendChild(s)}));
+let H2=null;const loadH=()=>H2||(H2=new Promise((ok,no)=>{if(window.htmlToImage)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';s.onload=ok;s.onerror=()=>{H2=null;no(new Error('load'))};document.head.appendChild(s)}));
 async function snap(){const b=$('sn'),t0=b.textContent;b.disabled=true;b.textContent='กำลังสร้างภาพ...';tip.classList.remove('on');
- try{await loadH();const sz=[...document.querySelectorAll('.dc svg')].map(e=>e.getBoundingClientRect().width),cs=getComputedStyle(document.documentElement),card=cs.getPropertyValue('--card');
-  const cv=await html2canvas(document.body,{scale:2,backgroundColor:getComputedStyle(document.body).backgroundColor,windowWidth:innerWidth,windowHeight:innerHeight,onclone:d=>{d.querySelectorAll('.dc svg').forEach((e,i)=>{e.style.width=e.style.height=sz[i]+'px'});d.querySelectorAll('.k,.chip,.vc.sel,.dc.sel,.dr').forEach(e=>{e.style.background=card})}});
-  const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='dashboard_'+new Date().toISOString().slice(0,10)+'.png';document.body.appendChild(a);a.click();a.remove()}
- catch(e){console.error(e);alert('บันทึกภาพไม่สำเร็จ — ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อโหลดไลบรารี html2canvas')}
+ try{await loadH();const o={pixelRatio:2,width:innerWidth,height:innerHeight,filter:n=>n.id!=='tip'&&!(n.classList&&n.classList.contains('cf'))};let u;
+  try{u=await htmlToImage.toPng(document.body,o)}catch(_){u=await htmlToImage.toPng(document.body,Object.assign({skipFonts:true},o))}
+  const a=document.createElement('a');a.href=u;a.download='dashboard_'+new Date().toISOString().slice(0,10)+'.png';document.body.appendChild(a);a.click();a.remove()}
+ catch(e){console.error(e);alert('บันทึกภาพไม่สำเร็จ — ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อโหลดไลบรารี html-to-image แล้วลองใหม่')}
  b.disabled=false;b.textContent=t0}
 function openD(sg){const par=sg.parentNode,s=+sg.dataset.s,i0=par.dataset.sc.indexOf(':'),k=par.dataset.sc.slice(0,i0),v=par.dataset.sc.slice(i0+1);
  const SN=['คำขอครบถ้วน','ยังไม่ยื่นคำขอ','แก้ไขคำขอ'];let rows,title,sub='';
