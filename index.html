@@ -4,7 +4,7 @@
 <title>Dashboard สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--gap:12px;--bg:#f7f5ff;--card:#fff;--tx:#17172e;--mu:#58587a;--bd:#e4e0f5;--ln:#c4c0de;--ok:#55d9a6;--no:#ff7c9c;--pt:#ffc84a;--ac:#6a5de6;--h1:#d4c8ff;--h2:#b5e1ff;--h3:#bff5de;--htx:#2b2b45;--g1:#ece6ff;--g2:#dcf7ec}
+:root{color-scheme:light;--gap:12px;--bg:#f7f5ff;--card:#fff;--tx:#17172e;--mu:#58587a;--bd:#e4e0f5;--ln:#c4c0de;--ok:#55d9a6;--no:#ff7c9c;--pt:#f6b30f;--ac:#6a5de6;--h1:#d4c8ff;--h2:#b5e1ff;--h3:#bff5de;--htx:#2b2b45;--g1:#ece6ff;--g2:#dcf7ec}
 :root[data-theme=dark]{color-scheme:dark;--bg:#16152a;--card:#1f1e3a;--tx:#f6f5ff;--mu:#bcbbdc;--bd:#33325a;--ln:#4a4975;--ok:#58e0ae;--no:#ff7d9a;--pt:#ffc955;--ac:#b3a9ff;--h1:#4a3f9a;--h2:#2f5f9a;--h3:#2f7f69;--htx:#fff;--g1:#241f4a;--g2:#17314a}
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -131,6 +131,29 @@ body.pm .k .n{font-size:44px}body.pm .dc .lb,body.pm .dr .lb{font-size:17px}body
 @keyframes gm{50%{background-position:100% 50%}}@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes dr{from{stroke-dasharray:0 100}}@keyframes wipe{from{clip-path:inset(0 100% 0 0 round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}@keyframes wy{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes pop{from{opacity:0;transform:scale(.95) translateY(10px)}}
 .an .card{animation:up .6s cubic-bezier(.2,.8,.2,1) both}.an .dc svg circle[data-s]{animation:dr 1.1s cubic-bezier(.2,.8,.2,1) both}.an .sb{animation:wipe 1s cubic-bezier(.2,.8,.2,1) both}.an .vb{animation:wy .9s cubic-bezier(.2,.8,.2,1) both}
 .md.on .mb{animation:pop .25s ease both}
+
+/* ---- ปรับหน้าหลัก ---- */
+.hh{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:nowrap;flex:none;margin-bottom:6px}.hh h2{margin:0}
+.hr2{display:flex;align-items:center;gap:14px;flex:none}
+.lgs{display:flex;gap:12px;font-size:12.5px;font-weight:600;color:var(--tx);align-items:center}
+.lgs span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--ok)}
+.lgs [data-k=b]:before{background-color:var(--no);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 2px,transparent 2px 5px)}.lgs [data-k=p]:before{background:var(--pt)}
+.seg{display:flex;border:1px solid var(--ln);border-radius:999px;overflow:hidden}.seg button{font:inherit;font-size:12px;font-weight:600;padding:3px 11px;border:0;background:transparent;color:var(--mu);cursor:pointer}.seg button.on{background:var(--ac);color:#fff}
+.vp{container-type:inline-size}.vi{min-width:calc(var(--n,18)*38px)}
+.vz{border-bottom:2px solid var(--ln)}
+.hero .vn{height:34px;line-height:1.1;font-size:clamp(11px,1.9cqw,17px)}.hero .vn small{display:block;font-size:clamp(10px,1.35cqw,12px);font-weight:700;color:color-mix(in srgb,var(--ok) 55%,var(--tx))}
+.hero .vl b{font-size:clamp(12px,2.1cqw,19px)}.hero .vl .pf{font-size:clamp(9px,1.2cqw,11px)}
+.vb i{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:rgba(23,23,46,.78);overflow:hidden}
+.vb i.b,.sb i.b{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.34) 0 4px,transparent 4px 9px)}
+.dc svg{width:max(54px,min(100cqw,calc(100cqh - 72px)))}.dc svg circle[data-s]:hover{stroke-width:21}
+.dc .lb{font-size:15px}.dc .lb small{font-size:12px}
+.dc .ds{display:flex;gap:12px;justify-content:center;font-size:14px;font-weight:700;color:var(--tx)}.dc .ds i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.ring{filter:drop-shadow(0 0 4px var(--c))}
+.card:not(.hero)>h2,.card:not(.hero) .tb h2{font-size:16px;font-weight:600}
+.dl .lk{text-decoration:none;color:var(--tx);font-weight:600}.dl .lk:hover{color:var(--ac);text-decoration:underline}
+.dr{border-left:4px solid transparent;padding-left:8px}.dr.rk{border-left-color:var(--no);background:color-mix(in srgb,var(--no) 11%,transparent)}
+@media(min-width:1101px) and (max-height:820px){.k{padding:8px 16px}.k .n{font-size:30px}.k .l{font-size:13.5px}.k .s{font-size:12px}.ring{width:54px;height:54px}header p{display:none}header{padding-bottom:20px!important}}
+@media(max-width:1500px){.hl small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:1100px),(max-height:640px){
  body{height:auto;overflow:auto;min-height:100%}
@@ -157,7 +180,7 @@ body.pm .k .n{font-size:44px}body.pm .dc .lb,body.pm .dr .lb{font-size:17px}body
  .md{padding:0}.mb,.mb.form{width:100vw;max-width:100vw;max-height:100vh;height:100vh;border-radius:0;padding:12px}
 }
 </style></head><body>
-<header><div><h1>สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้ </h1></div>
+<header><div><h1>สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้</h1><p>สรุปการส่งคำขอรายสำนักทางหลวง (สทล.) และแขวงทางหลวง แยกตามประเภทพื้นที่ป่า</p></div>
 <div class="bar">
 <label class="sr" title="ค้นหาแขวงทางหลวง"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="ค้นหาแขวงทางหลวง..."></label>
 <button class="btn" id="rs">ล้างตัวกรอง</button>
@@ -165,16 +188,16 @@ body.pm .k .n{font-size:44px}body.pm .dc .lb,body.pm .dr .lb{font-size:17px}body
 <button class="btn" id="sn">บันทึกภาพ</button>
 <button class="btn" id="tg" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมด"><span class="sw"><b></b></span></button>
 <span id="src" role="status" style="font-size:12px;opacity:.75"></span></div>
-<svg class="sky" viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 30V17L80 5L150 15L240 2L330 16L430 6L520 18L640 3L740 16L850 7L950 18L1060 5L1200 16V30Z" fill="rgba(43,43,69,.10)"/><path d="M0 30V22L120 12L210 21L330 10L460 22L600 11L720 21L880 10L1000 22L1120 12L1200 20V30Z" fill="rgba(43,43,69,.13)"/><rect y="22" width="1200" height="8" fill="rgba(35,35,60,.55)"/><line x1="0" y1="26" x2="1200" y2="26" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="14 12" vector-effect="non-scaling-stroke" class="rd"/></svg></header>
+<svg class="sky" viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 30V17L80 5L150 15L240 2L330 16L430 6L520 18L640 3L740 16L850 7L950 18L1060 5L1200 16V30Z" fill="rgba(43,43,69,.17)"/><path d="M0 30V22L120 12L210 21L330 10L460 22L600 11L720 21L880 10L1000 22L1120 12L1200 20V30Z" fill="rgba(43,43,69,.23)"/><rect y="22" width="1200" height="8" fill="rgba(35,35,60,.36)"/><line x1="0" y1="26" x2="1200" y2="26" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="14 12" vector-effect="non-scaling-stroke" class="rd"/></svg></header>
 <main id="dashboard" hidden>
 <div class="kpis" id="kp"></div>
 <div class="grid">
  <div class="card"><h2>แยกตามประเภทป่า <small>(คลิกชื่อ=กรอง · คลิกวง=ดูรายละเอียด)</small></h2>
   <div id="ty"></div></div>
  <div class="right">
-  <div class="card hero"><h2 class="hl">ภาพรวมรายสำนักทางหลวง <small>(คลิกเพื่อเลือก สทล. · แสดงรายแขวงด้านล่าง)</small></h2><div class="vp" id="rg"></div></div>
+  <div class="card hero"><div class="hh"><h2 class="hl">ภาพรวมรายสำนักทางหลวง <small>(คลิกเพื่อเลือก สทล. · แสดงรายแขวงด้านล่าง)</small></h2><div class="hr2"><div class="seg"><button data-m="abs" class="on">จำนวน</button><button data-m="pct">100%</button></div><div class="lgs"><span data-k="a">ครบถ้วน</span><span data-k="b">ยังไม่ยื่น</span><span data-k="p">แก้ไข</span></div></div></div><div class="vp" id="rg"></div></div>
   <div class="card"><div class="tb"><h2>รายแขวงทางหลวง</h2><span class="chip" id="rc"></span><span id="cn" style="color:var(--mu);font-size:13.5px"></span>
-   <select id="so" title="เรียงลำดับ"><option value="d">เรียงตามชื่อแขวง</option><option value="pd">% ครบ มาก → น้อย</option><option value="pa">% ครบ น้อย → มาก</option><option value="nb">ยังไม่ยื่นมากสุด</option><option value="tt">จำนวนคำขอมากสุด</option></select></div>
+   <select id="so" title="เรียงลำดับ"><option value="d">เรียงตามชื่อแขวง</option><option value="pd">% ครบ มาก → น้อย</option><option value="pa">% ครบ น้อย → มาก</option><option value="nb" selected>ยังไม่ยื่นมากสุด</option><option value="tt">จำนวนคำขอมากสุด</option></select></div>
    <div class="dl" id="dl"></div></div>
  </div>
 </div>
@@ -182,8 +205,8 @@ body.pm .k .n{font-size:44px}body.pm .dc .lb,body.pm .dr .lb{font-size:17px}body
 <div class="md" id="md"><div class="mb" id="mb"></div></div>
 <script>
 const T=[['ป่าสงวนแห่งชาติ','ป.ส.17, ป.ส.17/1'],['ป่าชายเลนในเขตป่าสงวนแห่งชาติ','ทช.84/1'],['ป่าชายเลน','ทช.84/1'],['ป่าไม้ตามมาตรา 4(1)','ป.84-1'],['ป่าไม้ถาวร','ป.84-1'],['พื้นที่กรมอุทยานแห่งชาติ สัตว์ป่าและพันธุ์พืช','กรมอุทยานฯ']];
-let D=[],AG={},AGA={},DET={},DISTRICT_ROUTES=new Map(),X={},AN=true,FIRED=false,PM=null;const TI=['','','','','',''];
-const $=s=>document.getElementById(s),S={r:'',t:'',q:'',so:'d'};
+let D=[],AG={},AGA={},DET={},DISTRICT_ROUTES=new Map(),X={},AN=true,FIRED=false,PM=null;const TI=['','','','','',''],TS=['ป่าสงวนแห่งชาติ','ป่าชายเลนในเขตป่าสงวนฯ','ป่าชายเลน','ป่าไม้ตามมาตรา 4(1)','ป่าไม้ถาวร','พื้นที่กรมอุทยานฯ'];
+const $=s=>document.getElementById(s),S={r:'',t:'',q:'',so:'nb',m:'abs'};
 const sum=r=>{let a=[0,0,0];r.v.forEach((x,i)=>{if(S.t===''||+S.t===i)for(let j=0;j<3;j++)a[j]+=x[j]});return a};
 const tot=a=>a[0]+a[1]+a[2],pc=a=>tot(a)?Math.round(a[0]*100/tot(a)):0;
 const sb=(a,sc)=>{const t=tot(a)||1;return `<div class="sb" data-sc="${sc}"><i class="a" data-s="0" style="width:${a[0]*100/t}%" title="คำขอครบถ้วน ${a[0]}"></i><i class="b" data-s="1" style="width:${a[1]*100/t}%" title="ยังไม่ยื่นคำขอ ${a[1]}"></i><i class="p" data-s="2" style="width:${a[2]*100/t}%" title="แก้ไขคำขอ ${a[2]}"></i></div>`};
@@ -195,31 +218,35 @@ function init(){render()}
 function render(){const an=AN;AN=true;document.body.classList.toggle('an',an);
  const rows=D.filter(r=>!S.r||r.r===S.r);
  const A=[0,0,0];rows.forEach(r=>sum(r).forEach((x,j)=>A[j]+=x));const t=tot(A);
- const ring=p=>`<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--bd)" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--ok)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} ${100-p}" transform="rotate(-90 32 32)"/><text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="currentColor">${p}%</text></svg>`;
+ const ring=p=>`<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--bd)" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--c)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} ${100-p}" transform="rotate(-90 32 32)"/><text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="currentColor">${p}%</text></svg>`;
+ const ringS=a=>{const T0=tot(a)||1;let o=0;return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--bd)" stroke-width="8"/>${[[0,'var(--ok)'],[1,'var(--no)'],[2,'var(--pt)']].map(([j,c])=>{const l=a[j]*100/T0;const x=l?`<circle cx="32" cy="32" r="26" fill="none" stroke="${c}" stroke-width="8" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 32 32)"/>`:'';o+=l;return x}).join('')}</svg>`};
  const kp=[['คำขอทั้งหมด',t,'ทางหลวง × จังหวัด × ประเภทป่า','var(--ac)'],['คำขอครบถ้วน',A[0],pc(A)+'% ของทั้งหมด','var(--ok)'],['ยังไม่ยื่นคำขอ',A[1],(t?Math.round(A[1]*100/t):0)+'% ของทั้งหมด','var(--no)'],['แก้ไขคำขอ',A[2],(t?Math.round(A[2]*100/t):0)+'% ของทั้งหมด','var(--pt)']];
- $('kp').innerHTML=kp.map((k,i)=>`<div class="card k" style="--c:${k[3]};animation-delay:${i*.09}s"><div class="l">${k[0]}</div><div class="n" data-v="${k[1]}">${k[1].toLocaleString('th-TH')}</div><div class="s">${k[2]}</div>${i===1?ring(pc(A)):''}</div>`).join('');cu();if(!FIRED&&t&&pc(A)>=80){FIRED=true;burst()}
- const dn=(a,nm)=>{const T0=tot(a);if(!T0)return '<circle cx="50" cy="50" r="38" fill="none" stroke="var(--bd)" stroke-width="16"/>';let o=0;
+ $('kp').innerHTML=kp.map((k,i)=>`<div class="card k" style="--c:${k[3]};animation-delay:${i*.09}s"><div class="l">${k[0]}</div><div class="n" data-v="${k[1]}">${k[1].toLocaleString('th-TH')}</div><div class="s">${k[2]}</div>${i===0?ringS(A):ring(Math.round(k[1]*100/(t||1)))}</div>`).join('');cu();if(!FIRED&&t&&pc(A)>=80){FIRED=true;burst()}
+ const dn=(a,nm)=>{const T0=tot(a);if(!T0)return '<circle cx="50" cy="50" r="37" fill="none" stroke="var(--bd)" stroke-width="18"/>';let o=0;
   return [[0,'var(--ok)'],[1,'var(--no)'],[2,'var(--pt)']].map(([j,c])=>{const l=a[j]*100/T0;if(!l)return '';
    const s=`<circle data-s="${j}" data-tip="${nm}
-${['ครบถ้วน','ยังไม่ยื่น','แก้ไข'][j]} ${a[j]} คำขอ" cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="16" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
+${['ครบถ้วน','ยังไม่ยื่น','แก้ไข'][j]} ${a[j]} คำขอ" cx="50" cy="50" r="37" fill="none" stroke="${c}" stroke-width="18" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
  $('ty').innerHTML=T.map((x,i)=>{const a=[0,0,0];rows.forEach(r=>r.v[i].forEach((y,j)=>a[j]+=y));const q=tot(a);
-  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a,x[0])}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="800" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds">ครบถ้วน ${a[0]} · ยังไม่ยื่น ${a[1]} · แก้ไข ${a[2]}</div></div></div>`}).join('');
+  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a,x[0])}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="23" font-weight="800" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}" data-tip="${x[0]}">${TS[i]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds"><span><i style="background:var(--ok)"></i>${a[0]}</span><span><i style="background:var(--no)"></i>${a[1]}</span><span><i style="background:var(--pt)"></i>${a[2]}</span></div></div></div>`}).join('');
  /* แท่งแนวตั้งรายสทล. : แสดงชื่อเต็ม เช่น สทล.01 ; คลิก = เลือก สทล. (ไม่เปิดรายละเอียด) */
  const rg=[...new Set(D.map(r=>r.r))];
  const RS=rg.map(g=>{const a=[0,0,0];D.filter(r=>r.r===g).forEach(r=>sum(r).forEach((y,j)=>a[j]+=y));return{g,a,t:tot(a)}});
  const mx=Math.max(1,...RS.map(x=>x.t));
  const tree=()=>'';
- $('rg').innerHTML=`<div class="vi" style="grid-template-columns:repeat(${Math.max(1,RS.length)},minmax(46px,1fr));min-width:${RS.length*50}px">`+RS.map(x=>{const t=x.t||1;
+ $('rg').innerHTML=`<div class="vi" style="grid-template-columns:repeat(${Math.max(1,RS.length)},minmax(0,1fr));--n:${RS.length}">`+RS.map(x=>{const t=x.t||1;
   return `<div class="vc ${S.r===x.g?'sel':''}" data-r="${x.g}" title="${x.g.replace(/\s+/g,'')}
 ${x.t} คำขอ · ครบถ้วน ${pc(x.a)}%
-${x.a[0]}   ${x.a[1]}   ${x.a[2]}"><div class="vn">${x.t}</div><div class="vz"><div class="vw" style="height:${x.t*100/mx}%">${x.t?tree(pc(x.a)):''}<div class="vb"><i class="a" style="height:${x.a[0]*100/t}%" title="คำขอครบถ้วน ${x.a[0]}"></i><i class="b" style="height:${x.a[1]*100/t}%" title="ยังไม่ยื่นคำขอ ${x.a[1]}"></i><i class="p" style="height:${x.a[2]*100/t}%" title="แก้ไขคำขอ ${x.a[2]}"></i></div></div></div><div class="vl"><span class="pf">สทล.</span><b>${x.g.replace(/\s+/g,'').replace(/^สทล\./,'')}</b></div></div>`}).join('')+'</div>';
+ครบถ้วน ${x.a[0]} · ยังไม่ยื่น ${x.a[1]} · แก้ไข ${x.a[2]}"><div class="vn">${x.t}<small>${pc(x.a)}%</small></div><div class="vz"><div class="vw" style="height:${S.m==='pct'?100:x.t*100/mx}%">${x.t?tree(pc(x.a)):''}<div class="vb"><i class="a" data-n="${x.a[0]}" style="height:${x.a[0]*100/t}%" title="คำขอครบถ้วน ${x.a[0]}"></i><i class="b" data-n="${x.a[1]}" style="height:${x.a[1]*100/t}%" title="ยังไม่ยื่นคำขอ ${x.a[1]}"></i><i class="p" data-n="${x.a[2]}" style="height:${x.a[2]*100/t}%" title="แก้ไขคำขอ ${x.a[2]}"></i></div></div></div><div class="vl"><span class="pf">สทล.</span><b>${x.g.replace(/\s+/g,'').replace(/^สทล\./,'')}</b></div></div>`}).join('')+'</div>';
+ document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===S.m));
+ requestAnimationFrame(()=>document.querySelectorAll('#rg .vb i').forEach(i=>{if(i.offsetHeight>=17&&i.offsetWidth>=28&&+i.dataset.n)i.textContent=i.dataset.n}));
  /* รายแขวง */
  let L=rows.filter(r=>!S.q||r.d.includes(S.q)).map(r=>{const a=sum(r);return{r:r.r,d:r.d,a:a[0],b:a[1],c:a[2],t:tot(a),p:pc(a),A:a}}).filter(x=>x.t>0);
  L.sort(SO[S.so]||SO.d);
  const mt=Math.max(1,...L.map(x=>x.t));
  $('rc').textContent=S.r||'ทุก สทล.';$('cn').textContent='('+L.length+' แขวง)';
- $('dl').innerHTML=L.length?L.map(x=>`<div class="dr" style="background:linear-gradient(90deg,color-mix(in srgb,var(--no) ${Math.round((x.b+x.c)*30/x.t)}%,transparent),transparent 70%)"><div class="lb"><a class="lk" data-det="${x.d}">${x.d}</a></div><div class="hb"><div style="width:${x.t*100/mt}%;min-width:8px">${sb(x.A,'d:'+x.r+'|'+x.d)}</div></div><div class="tn">${x.t}</div><div class="pc">${x.p}%</div></div>`).join(''):'<p class="em">ไม่พบข้อมูล</p>'}
+ $('dl').innerHTML=L.length?L.map(x=>`<div class="dr${x.b/x.t>=.5?' rk':''}"><div class="lb"><a class="lk" data-det="${x.d}">${x.d}</a></div><div class="hb"><div style="width:${x.t*100/mt}%;min-width:8px">${sb(x.A,'d:'+x.r+'|'+x.d)}</div></div><div class="tn">${x.t}</div><div class="pc">${x.p}%</div></div>`).join(''):'<p class="em">ไม่พบข้อมูล</p>'}
 document.addEventListener('click',e=>{
+ const mb=e.target.closest('[data-m]');if(mb){S.m=mb.dataset.m;AN=false;render();return}
  const dl=e.target.closest('[data-det]');if(dl){openDet(dl.dataset.det,dl.dataset.dt||S.t);return}
  if(e.target.closest('.md')){if(e.target.classList.contains('md')||e.target.classList.contains('x'))$('md').classList.remove('on');return}
  const sg=e.target.closest('[data-s]');if(sg){openD(sg);return}
@@ -228,7 +255,7 @@ document.addEventListener('click',e=>{
  else if(t){S.t=S.t===t.dataset.t?'':t.dataset.t;render()}});
 $('q').oninput=e=>{S.q=e.target.value.trim();AN=false;render()};
 $('so').onchange=e=>{S.so=e.target.value;AN=false;render()};
-$('rs').onclick=()=>{S.r=S.t=S.q='';S.so='d';$('so').value='d';$('q').value='';render()};
+$('rs').onclick=()=>{S.r=S.t=S.q='';S.so='nb';$('so').value='nb';$('q').value='';render()};
 function setTheme(m){document.documentElement.dataset.theme=m}
 $('tg').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 setTheme('light');
