@@ -103,27 +103,19 @@ h2{margin:0 0 8px;font-size:17.5px;font-weight:700;color:var(--tx);flex:none}h2 
 .ft tbody tr:last-child td:not(.gp){border-bottom:2px solid var(--fr)}
 .ft tbody td:first-child,.ft thead tr:first-child th:first-child{border-left:2px solid var(--fr)}
 .ft th:last-child,.ft td:last-child{border-right:2px solid var(--fr)}
-:root{--ic-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='10.5' y='16.5' width='3' height='5.5' rx='.6' fill='%238a5a2e'/%3E%3Cpath d='M12 1.8 18.6 11h-3.7l4.6 6.2H4.5L9.1 11H5.4Z' fill='%232bc48b' stroke='%2314684c' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E");--ic-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2 18 19.2H6Z' fill='%23ff6b8e' stroke='%23b83557' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M10.3 7.6h3.4l.8 2.5H9.5ZM8.7 12.6h6.6l.8 2.5H7.9Z' fill='%23fff'/%3E%3Crect x='2.8' y='19.2' width='18.4' height='3' rx='1' fill='%23b83557'/%3E%3C/svg%3E");--ic-p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6 22 20.2H2Z' fill='%23f6b30f' stroke='%2380570a' stroke-width='1.2' stroke-linejoin='round'/%3E%3Crect x='11' y='8.6' width='2' height='6' rx='1' fill='%233a2b00'/%3E%3Ccircle cx='12' cy='17.3' r='1.2' fill='%233a2b00'/%3E%3C/svg%3E")}
-/* ไอคอนสถานะ: ต้นไม้=ครบถ้วน · กรวยจราจร=ยังไม่ยื่น · ป้ายเตือน=แก้ไข */
-.si{display:inline-block;flex:none;background-repeat:no-repeat;background-position:center;background-size:contain}
-.si.a{background-image:var(--ic-a)}.si.b{background-image:var(--ic-b)}.si.p{background-image:var(--ic-p)}
-.dc .ds i.si,.pls i.si,.sch i.si{width:16px;height:16px;border-radius:0;background-color:transparent;margin-right:4px;vertical-align:-3px}
-.sch.on i.si{background-color:#fff;border-radius:50%;background-size:78%}
-.lgs span[data-k=a]:before,.lgs span[data-k=b]:before,.lgs span[data-k=p]:before{width:17px;height:17px;border-radius:0;vertical-align:-4px;margin-right:5px;background-repeat:no-repeat;background-position:center;background-size:contain;background-color:transparent}
-.lgs span[data-k=a]:before{background-image:var(--ic-a)}.lgs span[data-k=b]:before{background-image:var(--ic-b)}.lgs span[data-k=p]:before{background-image:var(--ic-p)}
 /* หลัก กม. : ป้าย สทล. ใต้แท่งกราฟ และค่า กม. ในตารางรายละเอียด */
-.hero .vl{padding:0;margin-top:6px;border-radius:7px 7px 2px 2px;background:#fff;border:1.5px solid #5d726c;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.18);align-items:stretch;transition:transform .2s,box-shadow .2s}
-.hero .vl .pf{background:var(--ac);color:#fff;opacity:1;padding:2px 0 1px;font-size:clamp(9px,1.2cqw,11px);letter-spacing:.3px}
-.hero .vl b{color:#14262a;padding:3px 0 4px}
+.hero .vl{padding:0;margin:6px auto 0;width:78%;max-width:34px;border-radius:6px 6px 1px 1px;background:#fff;border:1px solid #5d726c;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.18);align-items:stretch;transition:transform .2s,box-shadow .2s}
+.hero .vl .pf{background:var(--ac);color:#fff;opacity:1;padding:1px 0;font-size:clamp(8px,1.05cqw,10px);letter-spacing:0}
+.hero .vl b{color:#14262a;padding:2px 0 3px;font-size:clamp(11px,1.6cqw,15px)}
 :root[data-theme=dark] .hero .vl .pf{color:#06201c}
-.hero .vc.sel .vl,:root[data-theme=dark] .hero .vc.sel .vl{background:#fff;color:#14262a;border-color:var(--ac);box-shadow:0 0 0 2px var(--ac),0 2px 0 rgba(0,0,0,.18);transform:translateY(-2px)}
-.kmp{display:inline-block;min-width:54px;text-align:center;font-weight:700;font-size:12px;line-height:1.25;color:#14262a;background:linear-gradient(180deg,var(--ac) 0 5px,#fff 5px);border:1px solid #5d726c;border-radius:4px 4px 1px 1px;padding:7px 6px 1px;font-variant-numeric:tabular-nums}
+.hero .vc.sel .vl,:root[data-theme=dark] .hero .vc.sel .vl{background:#fff;color:#14262a;border-color:var(--ac);box-shadow:0 0 0 1.5px var(--ac),0 1px 0 rgba(0,0,0,.18);transform:translateY(-2px)}
+.kmp{display:inline-block;min-width:0;text-align:center;font-weight:600;font-size:11.5px;line-height:1.2;color:#14262a;background:linear-gradient(180deg,var(--ac) 0 3px,#fff 3px);border:1px solid #7d8f89;border-radius:3px 3px 1px 1px;padding:5px 5px 0;font-variant-numeric:tabular-nums}
 /* ถนนเป็นแถบความคืบหน้า */
-.road{position:relative;height:20px;margin:6px 0 4px}
+.road{position:relative;height:22px;margin:12px 0 4px}
 .road .rb{display:flex;height:100%;border-radius:6px;overflow:hidden;background:#4a5a5f;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);position:relative}
 .road .rb i{display:block;height:100%}
 .road .rb:after{content:"";position:absolute;left:5px;right:5px;top:50%;height:2px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#fff 0 8px,transparent 8px 16px);opacity:.85}
-.road .rt{position:absolute;top:50%;left:clamp(11px,var(--p),calc(100% - 11px));transform:translate(-50%,-52%) scaleX(-1);font-size:16px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));transition:left .6s cubic-bezier(.2,.8,.2,1)}
+.road .rt{position:absolute;top:50%;left:clamp(18px,var(--p),calc(100% - 18px));transform:translate(-50%,-58%) scaleX(-1);font-size:30px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));transition:left .6s cubic-bezier(.2,.8,.2,1)}
 .sbar .road{flex:1;min-width:140px;margin:0}
 .note{font-size:10px;color:var(--mu);opacity:.65;margin:8px 0 0;line-height:1.45}
 .mb h4{margin:16px 0 6px;font-size:14px}.mb h4 small{color:var(--mu);font-weight:400}
@@ -313,7 +305,7 @@ function render(){const an=AN;AN=true;document.body.classList.toggle('an',an);
    const s=`<circle data-s="${j}" data-tip="${nm}
 ${['ครบถ้วน','ยังไม่ยื่น','แก้ไข'][j]} ${a[j]} คำขอ" cx="50" cy="50" r="37" fill="none" stroke="${c}" stroke-width="18" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
  $('ty').innerHTML=T.map((x,i)=>{const a=[0,0,0];rows.forEach(r=>r.v[i].forEach((y,j)=>a[j]+=y));const q=tot(a);
-  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a,x[0])}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="23" font-weight="800" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}" data-tip="${x[0]}"><img class="ti" alt="" src="${IC[i]}">${TS[i]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds"><span><i class="si a"></i>${a[0]}</span><span><i class="si b"></i>${a[1]}</span><span><i class="si p"></i>${a[2]}</span></div></div></div>`}).join('');
+  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a,x[0])}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="23" font-weight="800" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}" data-tip="${x[0]}"><img class="ti" alt="" src="${IC[i]}">${TS[i]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds"><span><i style="background:var(--ok)"></i>${a[0]}</span><span><i style="background:var(--no)"></i>${a[1]}</span><span><i style="background:var(--pt)"></i>${a[2]}</span></div></div></div>`}).join('');
  /* แท่งแนวตั้งรายสทล. : แสดงชื่อเต็ม เช่น สทล.01 ; คลิก = เลือก สทล. (ไม่เปิดรายละเอียด) */
  const rg=[...new Set(D.map(r=>r.r))];
  const RS=rg.map(g=>{const a=[0,0,0];D.filter(r=>r.r===g).forEach(r=>sum(r).forEach((y,j)=>a[j]+=y));return{g,a,t:tot(a)}});
@@ -515,7 +507,7 @@ function sumPanel(M){const[t,ok,no,pa]=M.TL,add=no+pa,pr=x=>t?Math.round(x*100/t
  M.need.forEach(m=>[...m].sort(([p],[q])=>agCmp(p,q)).forEach(([ag,c])=>rows.push({ag:ag.replace(/^สทช.ที่ /,'สทช. '),n:[...c.values()].reduce((a,b)=>a+b,0)})));
  const mx=Math.max(1,...rows.map(x=>x.n));
  return `<aside class="exr"><div class="tiles"><div class="tl"><span>ต้องยื่นทั้งหมด</span><b>${t}</b></div><div class="tl ok"><span>ยื่นครบถ้วนแล้ว</span><b>${ok}</b></div><div class="tl no"><span>ต้องยื่นเพิ่ม</span><b>${add}</b></div></div>
- <div><div class="pbl"><span>ความคืบหน้า</span><b>${pr(ok)}% ครบถ้วน</b></div>${road(ok,no,pa)}<div class="pls"><span><i class="si a"></i>ครบถ้วน ${ok}</span><span><i class="si b"></i>ยังไม่ยื่น ${no}</span><span><i class="si p"></i>แก้ไข ${pa}</span></div></div>
+ <div><div class="pbl"><span>ความคืบหน้า</span><b>${pr(ok)}% ครบถ้วน</b></div>${road(ok,no,pa)}<div class="pls"><span><i style="background:var(--ok)"></i>ครบถ้วน ${ok}</span><span><i style="background:var(--no)"></i>ยังไม่ยื่น ${no}</span><span><i style="background:var(--pt)"></i>แก้ไข ${pa}</span></div></div>
  <div><h5>ต้องยื่นเพิ่มแยกตามหน่วยงาน (คำขอ)</h5>${rows.length?rows.map(x=>`<div class="agr"><span>${htmlText(x.ag)}</span><div class="bar2"><i style="width:${x.n*100/mx}%"></i></div><b>${x.n}</b></div>`).join(''):'<div class="agr"><em>ไม่มีคำขอที่ต้องยื่นเพิ่ม</em></div>'}</div></aside>`}
 function execT(d,M){const[t,ok,no,pa]=M.TL,add=no+pa;
  const items=[`มีสายทาง ${DISTRICT_ROUTES.get(d)?.size??M.routes.length} สายทาง`,
@@ -552,7 +544,7 @@ function listT(d){const all=DET[d]||[],z='<span class="z">-</span>',f0=v=>v===''
  let h='',cur='',pv0='',sm='';
  try{const M=formModel(d);if(M&&M.TL[0]){const[t,ok,no,pa]=M.TL;sm=`<div class="sbar"><span>ต้องยื่น <b>${t}</b> คำขอ</span><span>ยื่นแล้ว <b>${ok}</b></span><span>ต้องยื่นเพิ่ม <b>${no+pa}</b></span>${road(ok,no,pa)}<b>${Math.round(ok*100/t)}%</b></div>`}}catch(_){}
  const dot=s=>s===OK?'var(--ok)':s===NO?'var(--no)':'var(--pt)',lab=s=>s===OK?'ครบถ้วน':s===NO?'ยังไม่ยื่น':s;
- const chips=`<button class="sch${X.s===''?' on':''}" onclick="setS('')">ทั้งหมด <b>${base.length}</b></button>`+SS.map(s=>`<button class="sch${X.s===s?' on':''}" onclick="setS('${s}')"><i class="si ${s===OK?'a':s===NO?'b':'p'}"></i>${lab(s)} <b>${base.filter(x=>x.st===s).length}</b></button>`).join('');
+ const chips=`<button class="sch${X.s===''?' on':''}" onclick="setS('')">ทั้งหมด <b>${base.length}</b></button>`+SS.map(s=>`<button class="sch${X.s===s?' on':''}" onclick="setS('${s}')"><i style="background:${dot(s)}"></i>${lab(s)} <b>${base.filter(x=>x.st===s).length}</b></button>`).join('');
  L.forEach(x=>{const rk=x.r+'|'+x.rn;if(rk!==cur){if(cur)h+='</tbody></table>';cur=rk;pv0='';const o=HS[rk]||{n:0,a:0,b:0,p:0};h+=`<h4 class="hh4"><span>ทางหลวงหมายเลข ${x.r} <small>${x.rn}</small></span><span class="bd z">${o.n} พื้นที่</span>${o.a?`<span class="bd a">ยื่นแล้ว ${o.a}</span>`:''}${o.b?`<span class="bd b">ยังไม่ยื่น ${o.b}</span>`:''}${o.p?`<span class="bd p">แก้ไข ${o.p}</span>`:''}<span class="mini"><i style="width:${o.a*100/(o.n||1)}%;background:var(--ok)"></i><i style="width:${o.b*100/(o.n||1)}%;background:var(--no)"></i><i style="width:${o.p*100/(o.n||1)}%;background:var(--pt)"></i></span></h4><table class="dt"><thead><tr><th>จังหวัด</th><th>ประเภทป่า / พื้นที่</th><th>พื้นที่ (ไร่)</th><th>กม.เข้าป่า</th><th>กม.ออกป่า</th><th>พิกัดเริ่ม (E, N)</th><th>พิกัดสิ้นสุด (E, N)</th><th>ยื่นหน่วยงาน</th><th>แบบ</th><th>สถานะ</th><th>คำขออนุญาต</th></tr></thead><tbody>`}
   const nw=pv0&&pv0!==x.pv;pv0=x.pv;
   h+=`<tr class="${nw?'pn':''}"><td>${x.pv}</td><td>${areaType(x)}<small> ${x.a}</small></td><td>${fmtAr(x.ar)||z}</td><td>${kmb(x.os)}</td><td>${kmb(x.oe)}</td><td>${f0(x.xs)}, ${f0(x.ys)}</td><td>${f0(x.xe)}, ${f0(x.ye)}</td><td>${x.ag||z}</td><td>${x.y||z}</td><td><span class="bd ${cl[x.st]||'z'}">${x.st||'-'}</span></td><td class="${x.st===NO?'dm':''}">${fmtShp(x.sh)||z}</td></tr>`});
