@@ -97,7 +97,7 @@ h2{margin:0 0 8px;font-size:17.5px;font-weight:700;color:var(--tx);flex:none}h2 
 .dt th{border-bottom:2.5px solid var(--tx)!important;background:color-mix(in srgb,var(--ac) 12%,var(--card))}
 .dt td,.dt th{text-align:left!important;white-space:normal;overflow-wrap:anywhere;border-left:1px solid var(--bd)}
 .dt td{border-bottom:1px solid var(--ln)}.dt tr.pn td{border-top:2px solid var(--mu)}
-.dt td small{color:var(--mu)}
+.dt td small{color:var(--mu)}.dt td.dm{color:var(--mu);opacity:.5}
 .dt th:nth-child(1){width:8%}.dt th:nth-child(2){width:16%}.dt th:nth-child(3){width:6%}.dt th:nth-child(4),.dt th:nth-child(5){width:6%}.dt th:nth-child(6),.dt th:nth-child(7){width:11%}.dt th:nth-child(8){width:12%}.dt th:nth-child(9){width:5%}.dt th:nth-child(10){width:8%}.dt th:nth-child(11){width:11%}
 .bd{padding:2px 9px;border-radius:10px;font-size:11.5px;color:#2b2b45}.bd.a{background:var(--ok)}.bd.b{background:var(--no)}.bd.z{background:var(--bd);color:var(--mu);opacity:1}
 
@@ -495,7 +495,7 @@ function listT(d){const all=DET[d]||[],z='<span class="z">-</span>',f0=v=>v===''
  const L=listRows(d),SS=[...new Set(all.map(x=>x.st))];let h='',cur='',pv0='';
  L.forEach(x=>{const rk=x.r+'|'+x.rn;if(rk!==cur){if(cur)h+='</tbody></table>';cur=rk;pv0='';h+=`<h4>ทางหลวงหมายเลข ${x.r} <small>${x.rn}</small></h4><table class="dt"><thead><tr><th>จังหวัด</th><th>ประเภทป่า / พื้นที่</th><th>พื้นที่ (ไร่)</th><th>กม.เข้าป่า</th><th>กม.ออกป่า</th><th>พิกัดเริ่ม (E, N)</th><th>พิกัดสิ้นสุด (E, N)</th><th>ยื่นหน่วยงาน</th><th>แบบ</th><th>สถานะ</th><th>คำขออนุญาต</th></tr></thead><tbody>`}
   const nw=pv0&&pv0!==x.pv;pv0=x.pv;
-  h+=`<tr class="${nw?'pn':''}"><td>${x.pv}</td><td>${areaType(x)}<small> ${x.a}</small></td><td>${fmtAr(x.ar)||z}</td><td>${km(x.os)||z}</td><td>${km(x.oe)||z}</td><td>${f0(x.xs)}, ${f0(x.ys)}</td><td>${f0(x.xe)}, ${f0(x.ye)}</td><td>${x.ag||z}</td><td>${x.y||z}</td><td><span class="bd ${cl[x.st]||'z'}">${{[OK]:'',[NO]:''}[x.st]||''}${x.st||'-'}</span></td><td>${fmtShp(x.sh)||z}</td></tr>`});
+  h+=`<tr class="${nw?'pn':''}"><td>${x.pv}</td><td>${areaType(x)}<small> ${x.a}</small></td><td>${fmtAr(x.ar)||z}</td><td>${km(x.os)||z}</td><td>${km(x.oe)||z}</td><td>${f0(x.xs)}, ${f0(x.ys)}</td><td>${f0(x.xe)}, ${f0(x.ye)}</td><td>${x.ag||z}</td><td>${x.y||z}</td><td><span class="bd ${cl[x.st]||'z'}">${{[OK]:'',[NO]:''}[x.st]||''}${x.st||'-'}</span></td><td class="${x.st===NO?'dm':''}">${fmtShp(x.sh)||z}</td></tr>`});
  if(cur)h+='</tbody></table>';
  return `<div class="tb2"><select id="dft" onchange="detF()"><option value="">ทุกประเภทป่า</option>${GN.map((t,i)=>`<option value="${i}"${String(X.t)===String(i)?' selected':''}>${t}</option>`).join('')}</select><select id="dfs" onchange="detF()"><option value="">ทุกสถานะ</option>${SS.map(s=>`<option${X.s===s?' selected':''}>${s}</option>`).join('')}</select><span class="sub" style="margin:0">${L.length} รายการ · กม. = กม.+เมตร (จาก o_km_start / o_km_end) · พิกัดเป็น UTM (เมตร)</span></div><div style="overflow:auto">${h||'<p>ไม่มีรายการ</p>'}</div>`}
 
@@ -559,7 +559,7 @@ function xList(wb,d,reg){const ws=wb.addWorksheet('รายละเอีย�
  L.forEach((x,i)=>{const r=H0+1+i,k=x.r+'|'+x.pv;if(i>0&&k!==pk)ps.add(r);pk=k;
   const vals=[+x.r||x.r,x.rn,x.pv,areaType(x),x.a,fmtAr(x.ar)===''?'':+x.ar,km(x.os),km(x.oe),f0(x.xs),f0(x.ys),f0(x.xe),f0(x.ye),x.ag,x.y,x.st,fmtShp(x.sh)];
   vals.forEach((v,j)=>{const c=ws.getCell(r,j+1);c.value=v===''?null:v;c.font={name:'Sarabun',size:10};c.alignment={vertical:'middle',wrapText:j===1||j===3||j===4,horizontal:(j>=5&&j<=11)||j===0||j===13?'center':'left'};if(j>=8&&j<=11)c.numFmt='#,##0';if(j===5)c.numFmt='#,##0.00';
-   if(j===14){c.fill=fl(x.st===OK?'fa':x.st===NO?'fb':'fz')}})});
+   if(j===14){c.fill=fl(x.st===OK?'fa':x.st===NO?'fb':'fz')}if(j===15&&x.st===NO)c.font={name:'Sarabun',size:10,color:{argb:'FFA8A8BC'}}})});
  const LR=H0+L.length;
  const topS=r=>r===H0?['medium','k']:r===H0+1?['medium','k']:ps.has(r)?['thin','t']:['hair','h'];
  for(let r=H0;r<=Math.max(LR,H0);r++)for(let c=1;c<=NC;c++)ws.getCell(r,c).border={top:bst(r===H0?['thick','k']:topS(r)),bottom:bst(r===LR?['thick','k']:r===H0?['medium','k']:topS(r+1)),left:bst(c===1?['thick','k']:['hair','h']),right:bst(c===NC?['thick','k']:['hair','h'])};
